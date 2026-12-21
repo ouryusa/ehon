@@ -1,0 +1,242 @@
+[
+  {
+    "page": 1,
+    "display": "むかしむかし、大きな森のそばに、ヘンゼルとグレーテルというきょうだいが、おとうさんとままははとくらしていました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "むかしむかし、大きな森のそばに、ヘンゼルとグレーテルというきょうだいが、おとうさんとままははとくらしていました。",
+        "rate": "-7%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "display": "おうちの食べものが少なくなってしまいました。ヘンゼルは夜にそとへ出て、白い小石をポケットいっぱいにひろいました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "おうちの食べものが少なくなってしまいました。",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "narration",
+        "text": "ヘンゼルわ夜にそとへ出て、白い小石をポケットいっぱいにひろいました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "display": "つぎの朝、みんなが森のおくへ歩くあいだ、ヘンゼルはこっそり、白い小石をひとつずつ道におとしました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "つぎの朝、みんなが森のおくへ歩くあいだ、ヘンゼルわこっそり、白い小石をひとつずつ道におとしました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "display": "夜になって、森はまっくらになりました。でも、月の光に白い小石がピカピカ光って、帰り道をおしえてくれました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "夜になって、森わまっくらになりました。",
+        "rate": "-7%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "narration_bright",
+        "text": "でも、月の光に白い小石がピカピカ光って、帰り道をおしえてくれました！",
+        "rate": "-3%",
+        "pitch": "+6Hz",
+        "volume": "+4%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "display": "つぎの日、こんどはパンくずをおとしましたが、おなかのすいた小とりたちが、ぜんぶ食べてしまいました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "つぎの日、こんどわパンくずをおとしましたが、おなかのすいた小とりたちが、ぜんぶ食べてしまいました！",
+        "rate": "-5%",
+        "pitch": "+2Hz",
+        "volume": "+2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "display": "道にまよった二人は、きれいな白いとりのあとをついていくと、クッキーやアメやおかしでできた、ふしぎなおうちを見つけました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "道にまよった二人わ、きれいな白いとりのあとをついていくと、",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration_wonder",
+        "text": "クッキーやアメやおかしでできた、ふしぎなおうちを見つけました！",
+        "rate": "-3%",
+        "pitch": "+8Hz",
+        "volume": "+4%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "display": "「おいしい！」二人がおかしのおうちをかじっていると、とびらがひらいて、おばあさんがにっこり笑って中へまねきました。",
+    "segments": [
+      {
+        "role": "kids_happy",
+        "text": "おいしい！",
+        "rate": "+2%",
+        "pitch": "+12Hz",
+        "volume": "+6%",
+        "pause_after_ms": 200
+      },
+      {
+        "role": "narration",
+        "text": "二人がおかしのおうちをかじっていると、とびらがひらいて、おばあさんがにっこり笑って中へまねきました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "display": "たいへん！そのおばあさんは魔女だったのです！ヘンゼルを木のおりにいれ、グレーテルにおてつだいをさせました。",
+    "segments": [
+      {
+        "role": "narration_shock",
+        "text": "たいへん！そのおばあさんわ、魔女だったのです！",
+        "rate": "-2%",
+        "pitch": "+6Hz",
+        "volume": "+6%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "narration",
+        "text": "ヘンゼルを木のおりにいれ、グレーテルにおてつだいをさせました。",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "display": "魔女は目がよく見えませんでした。ふとったかためそうとするたびに、かしこいヘンゼルは小さな木のえだをさしだしました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "魔女わ目がよく見えませんでした。",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "narration",
+        "text": "ふとったかためそうとするたびに、かしこいヘンゼルわ小さな木のえだをさしだしました！",
+        "rate": "-4%",
+        "pitch": "+4Hz",
+        "volume": "+2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "display": "とうとう魔女が大きなオーブンをひらいてのぞきこんだとき、グレーテルはポンと魔女をおしこんで、パタンととびらをしめました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "とうとう魔女が大きなオーブンをひらいてのぞきこんだとき、",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "action",
+        "text": "グレーテルわポンと魔女をおしこんで、パタンととびらをしめました！",
+        "rate": "+2%",
+        "pitch": "+8Hz",
+        "volume": "+8%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "display": "グレーテルはすぐにヘンゼルを助けだし、二人はぎゅっとだきあいました！おうちへもって帰るきれいな真珠も見つけました。",
+    "segments": [
+      {
+        "role": "narration_happy",
+        "text": "グレーテルわすぐにヘンゼルを助けだし、二人わぎゅっとだきあいました！",
+        "rate": "-3%",
+        "pitch": "+6Hz",
+        "volume": "+4%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "narration",
+        "text": "おうちへもって帰るきれいな真珠も見つけました。",
+        "rate": "-5%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "display": "やさしい白いアヒルが、大きな川をわたしてくれました。おとうさんは二人をだきしめ、みんなずっとしあわせにくらしました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "やさしい白いアヒルが、大きな川をわたしてくれました。",
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "narration_warm",
+        "text": "おとうさんわ二人をだきしめ、みんなずっとしあわせにくらしました。",
+        "rate": "-7%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

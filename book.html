@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>えほんをよむ</title>
+  <style>
+    :root {
+      --bg-top: #f4e9d3;
+      --bg-bottom: #dfc9a4;
+      --paper: #fcf6e7;
+      --paper-warm: #f5ead1;
+      --paper-edge: #e4d2ae;
+      --ink: #2f2015;
+      --muted: #6e5744;
+      --accent: #a63224;
+      --accent-dark: #7a2116;
+      --green: #477344;
+      --green-dark: #2f522d;
+      --gold-1: #fff0bd;
+      --gold-2: #e3bc66;
+      --gold-3: #b3842d;
+      --cover-color: #94352a;
+      --cover-accent: #e8c476;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 80% 42% at 50% 0%, rgba(255, 248, 224, 0.88), transparent 72%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding: max(10px, env(safe-area-inset-top)) 12px max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .reader-shell {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 上部バー */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-back {
+      background: linear-gradient(180deg, #fffdf7, #f4e6cc);
+      color: var(--ink);
+      border: 1.5px solid #cba86c;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #bfa069, 0 4px 10px rgba(60, 32, 10, 0.12);
+      flex-shrink: 0;
+    }
+
+    .btn-back:active {
+      transform: translateY(1px);
+    }
+
+    .book-heading {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 900;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #2b190d;
+    }
+
+    .settings-toggle-btn {
+      display: none;
+      background: linear-gradient(180deg, #fffdf7, #f4e6cc);
+      border: 1.5px solid #cba86c;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* 言葉・声・速さ コントロールバー */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(255, 251, 241, 0.96), rgba(246, 234, 210, 0.94));
+      border: 1.5px solid #d1b179;
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 16px rgba(60, 32, 10, 0.1);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      align-items: center;
+    }
+
+    .ctrl-grp {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #5e442c;
+      white-space: nowrap;
+    }
+
+    .select-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #fffdf8;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5L6 6L10.5 1.5' stroke='%236e5744' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      border: 1.5px solid #c9aa78;
+      border-radius: 11px;
+      padding: 7px 30px 7px 11px;
+      min-height: 38px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: inset 0 1px 2px rgba(90, 55, 20, 0.08);
+      max-width: 240px;
+    }
+
+    /* 高級プルダウン（カスタムドロップダウン） */
+    .dd-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dd-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(180deg, #fffdf9, #fbf2e1);
+      border: 1.5px solid #c9aa78;
+      border-radius: 11px;
+      padding: 7px 12px;
+      min-height: 40px;
+      min-width: 158px;
+      max-width: 260px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 2px 0 #d5bc92, inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      text-align: left;
+    }
+
+    .dd-trigger:hover {
+      border-color: #a87b3b;
+    }
+
+    .dd-trigger[aria-expanded="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(166, 50, 36, 0.14);
+    }
+
+    .dd-trigger.is-empty-voice {
+      border-color: #d6a496;
+      background: #fff6f3;
+      color: #8c3d2d;
+    }
+
+    .dd-trigger-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .dd-arrow {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .dd-trigger[aria-expanded="true"] .dd-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dd-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 220px;
+      max-width: min(320px, 86vw);
+      max-height: 290px;
+      overflow-y: auto;
+      background: #fffdf8;
+      border: 2px solid #cfa968;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(34, 17, 5, 0.28);
+      z-index: 60;
+      display: none;
+    }
+
+    .dd-menu.open {
+      display: block;
+    }
+
+    .dd-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .dd-option:hover {
+      background: #f8ecd5;
+    }
+
+    .dd-option.selected {
+      background: #fae4de;
+      color: #822215;
+    }
+
+    .dd-option-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #efe0c1;
+      color: #6b4b22;
+      flex-shrink: 0;
+    }
+
+    .dd-option-badge.is-hq {
+      background: #f9e4be;
+      border: 1px solid #d4a656;
+      color: #6c4308;
+    }
+
+    .dd-empty-note {
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #8c3d2d;
+      background: #fff5f2;
+      border-radius: 9px;
+      font-weight: 700;
+    }
+
+    .chip {
+      border: 1.5px solid #cbb189;
+      background: #fffdf8;
+      color: var(--ink);
+      border-radius: 999px;
+      min-height: 36px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .chip.on {
+      border-color: var(--accent);
+      background: #fae4de;
+      color: #822215;
+    }
+
+    .voice-notice {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #fff5ea;
+      border: 1.5px solid #e0b787;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7c491c;
+    }
+
+    .voice-notice.visible {
+      display: flex;
+    }
+
+    /* 3D 絵本ステージ */
+    .stage-wrap {
+      position: relative;
+      perspective: 2200px;
+      width: 100%;
+    }
+
+    /* === 高級ハードカバー表紙ビュー（ひらく前・とじる時） === */
+    .cover-view {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0 18px;
+      perspective: 1900px;
+    }
+
+    .cover-view.active {
+      display: flex;
+    }
+
+    .closed-book-wrap {
+      position: relative;
+      padding-bottom: 14px;
+    }
+
+    /* 閉じた本の下から垂れるしおりリボン */
+    .closed-ribbon {
+      position: absolute;
+      left: 52px;
+      bottom: -8px;
+      width: 22px;
+      height: 44px;
+      background: linear-gradient(90deg, #871828 0%, #c83349 48%, #7d1423 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      box-shadow: 2px 6px 10px rgba(20, 8, 4, 0.45);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .closed-book {
+      position: relative;
+      z-index: 2;
+      width: min(450px, 92vw);
+      border-radius: 9px 18px 18px 9px;
+      background-color: var(--cover-color);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.032) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.36) 0px, rgba(255, 236, 196, 0.18) 12px, transparent 26px, transparent 94%, rgba(0, 0, 0, 0.22) 100%);
+      padding: 20px 20px 20px 30px;
+      /* 小口（ページの重なりが見える厚み） */
+      box-shadow:
+        -12px 20px 38px rgba(32, 14, 4, 0.44),
+        4px 4px 0 #f7edd9,
+        5px 5px 0 #cbb489,
+        8px 8px 0 #efe2c6,
+        9px 9px 0 #bfa57a,
+        12px 12px 0 #e6d6b5,
+        13px 13px 0 #8a6d45;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.45s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* 製本溝 */
+    .closed-book::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 16px;
+      width: 4px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.46), rgba(255, 236, 196, 0.25) 60%, rgba(0, 0, 0, 0.2));
+      z-index: 2;
+    }
+
+    /* 金の飾り罫 */
+    .closed-gold-border {
+      position: absolute;
+      inset: 9px 9px 9px 22px;
+      border: 1.5px solid rgba(232, 196, 118, 0.85);
+      border-radius: 5px 12px 12px 5px;
+      box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(232, 196, 118, 0.42);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 4隅の角金具 */
+    .corner-metal {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .corner-metal.tl { top: 0; left: 0; background: linear-gradient(135deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%); border-radius: 9px 0 0 0; }
+    .corner-metal.tr { top: 0; right: 0; background: linear-gradient(225deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%); border-radius: 0 18px 0 0; }
+    .corner-metal.bl { bottom: 0; left: 0; background: linear-gradient(45deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%); border-radius: 0 0 0 9px; }
+    .corner-metal.br { bottom: 0; right: 0; background: linear-gradient(315deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%); border-radius: 0 0 18px 0; }
+
+    .closed-book.is-opening {
+      transform: rotateY(-125deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .closed-book.is-closing-in {
+      animation: closeBookAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes closeBookAnim {
+      0% { transform: rotateY(-110deg) scale(0.96); opacity: 0.4; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .closed-art {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid var(--gold-2);
+      background: #fffaf2;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .closed-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(155deg, #fffaf0 0%, #f3e4c8 100%);
+      color: #6b4e33;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .closed-plate {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      background: linear-gradient(180deg, rgba(44, 18, 10, 0.9), rgba(26, 11, 6, 0.95));
+      border-radius: 12px;
+      border: 1.5px solid var(--gold-2);
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 236, 188, 0.25), 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    .closed-plate .en-title {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: clamp(23px, 4vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.78));
+      line-height: 1.18;
+    }
+
+    .closed-plate .ja-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f4dfae;
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .closed-open-btn {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      width: 100%;
+      min-height: 54px;
+      border: 1.5px solid #fff0be;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f3cd72, #cc9937);
+      color: #3b2205;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #8c6318, 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    /* === 見開きハードカバーブック本体 === */
+    .open-book-frame {
+      display: none;
+      position: relative;
+      background-color: var(--cover-color);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+      border-radius: 18px;
+      padding: 12px 14px 16px;
+      border: 2px solid rgba(227, 188, 102, 0.7);
+      box-shadow:
+        0 24px 54px rgba(32, 16, 4, 0.34),
+        inset 0 2px 3px rgba(255, 240, 200, 0.28),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.35);
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .open-book-frame.active {
+      display: block;
+      animation: spreadFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes spreadFadeIn {
+      from { opacity: 0; transform: scale(0.96) rotateY(8deg); }
+      to { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+
+    /* 見開き表紙の四隅金具 */
+    .open-book-frame .corner-metal {
+      width: 22px;
+      height: 22px;
+      z-index: 2;
+    }
+
+    /* 見開き下からそっと垂れるしおりリボン */
+    .open-book-ribbon {
+      position: absolute;
+      left: calc(50% - 10px);
+      bottom: -14px;
+      width: 20px;
+      height: 36px;
+      background: linear-gradient(90deg, #871828 0%, #c83349 48%, #7d1423 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      box-shadow: 0 5px 10px rgba(20, 8, 4, 0.4);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    /* ページの重なり（左右・下部の小口の厚み表現） */
+    .pages-stack-wrap {
+      position: relative;
+      padding: 0 7px 6px;
+    }
+
+    .pages-stack-left,
+    .pages-stack-right {
+      position: absolute;
+      top: 4px;
+      bottom: 8px;
+      width: 9px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .pages-stack-left {
+      left: 0;
+      border-radius: 8px 0 0 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d6c096 0px,
+        #f7ecd4 1.5px,
+        #d1b98d 2.5px
+      );
+      box-shadow: -2px 2px 5px rgba(20, 10, 2, 0.25);
+    }
+
+    .pages-stack-right {
+      right: 0;
+      border-radius: 0 8px 8px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #d1b98d 0px,
+        #f7ecd4 1.5px,
+        #d6c096 2.5px
+      );
+      box-shadow: 2px 2px 5px rgba(20, 10, 2, 0.25);
+    }
+
+    /* 見開き紙面 */
+    .open-book-pages {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: clamp(410px, 60dvh, 550px);
+      box-shadow:
+        inset 0 0 0 1px rgba(130, 90, 50, 0.22),
+        0 2px 0 #eadbc0,
+        0 4px 0 #dcc8a2,
+        0 6px 0 #cdb58b,
+        0 10px 22px rgba(25, 12, 2, 0.3);
+      perspective: 2000px;
+    }
+
+    /* 中央の背表紙の谷（のどの影＋紙の膨らみ光沢） */
+    .open-book-pages::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 56px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 252, 244, 0.35) 18%,
+        rgba(85, 52, 22, 0.14) 38%,
+        rgba(42, 22, 8, 0.34) 50%,
+        rgba(85, 52, 22, 0.14) 62%,
+        rgba(255, 252, 244, 0.35) 82%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .page-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      /* 上質なクリーム紙の微細な繊維質感 */
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.45), transparent 55%),
+        repeating-linear-gradient(0deg, rgba(160, 120, 60, 0.015) 0 1px, transparent 1px 4px);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .page-left {
+      padding: 18px 24px 16px 18px;
+      justify-content: center;
+      align-items: center;
+      background-image:
+        linear-gradient(90deg, #f3e6cc 0%, #fcf6e7 6%, #fcf6e7 88%, #ebd9b8 100%);
+    }
+
+    .page-right {
+      padding: 20px 22px 18px 26px;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(90deg, #ebd9b8 0%, #fcf6e7 12%, #fcf6e7 94%, #f3e6cc 100%);
+    }
+
+    /* 絵・動画の枠 */
+    .art-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f2e2c6;
+      border: 3px solid #dfc9a2;
+      box-shadow:
+        0 6px 18px rgba(55, 32, 12, 0.16),
+        inset 0 0 0 1px rgba(255, 250, 240, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-stage.is-video {
+      aspect-ratio: 16 / 9;
+      background: #fcf6e7;
+    }
+
+    .art-stage img.still-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-stage .layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      will-change: transform, opacity;
+    }
+
+    .art-stage canvas.fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .art-stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fcf6e7;
+      display: block;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      background: rgba(34, 22, 14, 0.74);
+      color: #fff6dc;
+      border: 1px solid rgba(232, 196, 118, 0.55);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(4px);
+    }
+
+    .art-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .left-caption {
+      margin-top: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* 文章側（右ページ） */
+    .text-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .page-pill {
+      background: #f0e1c4;
+      color: #624529;
+      border: 1px solid #d9bf91;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lang-tag-pill {
+      font-size: 12px;
+      color: #826950;
+      font-weight: 700;
+    }
+
+    .story-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .main-text {
+      font-size: clamp(19px, 2.45vw, 25px);
+      line-height: 1.58;
+      font-weight: 700;
+      color: #2b1d12;
+      word-break: break-word;
+    }
+
+    .main-text .w {
+      display: inline;
+      border-radius: 6px;
+      padding: 1px 2px;
+      transition: background-color 0.12s ease;
+    }
+
+    .main-text .w.hi {
+      background: #ffe097;
+      color: #261404;
+      box-shadow: 0 1px 0 rgba(180, 120, 20, 0.35);
+    }
+
+    .sub-text {
+      font-size: clamp(14px, 1.8vw, 17px);
+      line-height: 1.72;
+      color: #634e3c;
+      background: rgba(242, 229, 204, 0.58);
+      border-left: 4px solid #cfa35f;
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .read-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-read-aloud {
+      flex: 1;
+      min-width: 170px;
+      min-height: 52px;
+      border: 1.5px solid #e6c178;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #b84231, #8e291c);
+      color: #fff8eb;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 #5f1a10, 0 8px 16px rgba(95, 26, 16, 0.25);
+    }
+
+    .btn-read-aloud.playing {
+      background: linear-gradient(180deg, #568352, #395c36);
+      box-shadow: 0 5px 0 #264024;
+    }
+
+    .btn-read-aloud.no-voice {
+      background: linear-gradient(180deg, #b39f84, #968166);
+      border-color: #d6c3a5;
+      box-shadow: 0 4px 0 #705e46;
+      color: #fffaf0;
+    }
+
+    .btn-read-aloud:active {
+      transform: translateY(2px);
+    }
+
+    /* === 3D ページめくりリーフ（紙の柔らかい曲がりと影） === */
+    .flip-leaf {
+      display: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 50%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      z-index: 25;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .flip-leaf.active {
+      display: block;
+    }
+
+    .flip-leaf.is-animating {
+      transition: transform 0.54s cubic-bezier(0.24, 0.84, 0.3, 1);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flip-front {
+      border-radius: 0 10px 10px 0;
+      box-shadow:
+        inset 14px 0 22px rgba(65, 38, 14, 0.14),
+        -4px 0 16px rgba(25, 12, 3, 0.24);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      border-radius: 10px 0 0 10px;
+      box-shadow:
+        inset -14px 0 22px rgba(65, 38, 14, 0.14),
+        4px 0 16px rgba(25, 12, 3, 0.24);
+    }
+
+    /* 紙の柔らかい曲がり（光沢＆湾曲ハイライト） */
+    .flip-curl {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 11;
+      opacity: 0;
+    }
+
+    .flip-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      background: rgba(30, 16, 6, 0);
+    }
+
+    .under-shade {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background: transparent;
+    }
+
+    .under-shade.active {
+      display: block;
+    }
+
+    /* おしまい画面 */
+    .end-view {
+      display: none;
+      background: linear-gradient(160deg, #fffdf7 0%, #f5e5c6 100%);
+      border-radius: 22px;
+      border: 3px solid var(--gold-2);
+      padding: clamp(24px, 5vw, 44px) 22px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(45, 24, 10, 0.24);
+    }
+
+    .end-view.active {
+      display: block;
+      animation: spreadFadeIn 0.4s ease;
+    }
+
+    .end-stars {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .end-view h2 {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      margin: 0;
+      font-size: clamp(26px, 4.5vw, 36px);
+      color: var(--accent-dark);
+    }
+
+    .end-view p {
+      margin: 10px auto 22px;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.6;
+    }
+
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-big {
+      min-height: 54px;
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 0;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-close-book {
+      background: linear-gradient(180deg, #527d4e, #395c36);
+      color: #fff;
+      border: 1.5px solid #d7be83;
+      box-shadow: 0 5px 0 #264024;
+    }
+
+    .btn-reread {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid #cbb189;
+      box-shadow: 0 4px 0 #cbb189;
+    }
+
+    /* 下部ナビゲーション */
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border: 1.5px solid #d7be83;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: clamp(16px, 2.5vw, 18px);
+      font-weight: 900;
+      color: #fffaf0;
+      background: linear-gradient(180deg, #527d4e, #395c36);
+      box-shadow: 0 5px 0 #264024, 0 8px 14px rgba(38, 64, 36, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+    }
+
+    .nav-btn.is-finish {
+      background: linear-gradient(180deg, #f3cd72, #cc9937);
+      color: #3f2205;
+      box-shadow: 0 5px 0 #8c6318;
+    }
+
+    .nav-btn:disabled {
+      background: #c7b8a2;
+      border-color: #d8ccb7;
+      color: #fffaf2;
+      box-shadow: 0 4px 0 #a3957f;
+      cursor: default;
+    }
+
+    .nav-btn:not(:disabled):active {
+      transform: translateY(2px);
+    }
+
+    .page-dots-wrap {
+      text-align: center;
+      min-width: 74px;
+    }
+
+    .page-counter {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .page-progress-bar {
+      width: 84px;
+      height: 7px;
+      background: #dfd0b3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 4px auto 0;
+    }
+
+    .page-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    /* スマホ・縦長タブレット向けレスポンシブ */
+    @media (max-width: 759px) {
+      .topbar {
+        flex-wrap: nowrap;
+      }
+
+      .settings-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+        padding: 8px 11px;
+      }
+
+      .controls-bar {
+        display: none;
+      }
+
+      .controls-bar.open {
+        display: flex;
+      }
+
+      .dd-wrap {
+        flex: 1;
+        min-width: 150px;
+      }
+
+      .dd-trigger {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .ctrl-grp {
+        width: 100%;
+      }
+
+      .open-book-frame {
+        padding: 8px 8px 12px;
+      }
+
+      .pages-stack-wrap {
+        padding: 0 3px 4px;
+      }
+
+      .pages-stack-left,
+      .pages-stack-right {
+        width: 4px;
+      }
+
+      .open-book-pages {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        min-height: 0;
+      }
+
+      .open-book-pages::after {
+        display: none;
+      }
+
+      .page-left {
+        padding: 12px 12px 10px;
+        background-image: none;
+        background-color: var(--paper);
+        border-bottom: 2px dashed #e0cb9f;
+      }
+
+      .page-right {
+        padding: 12px 14px 16px;
+        background-image: none;
+        background-color: var(--paper);
+      }
+
+      .art-stage {
+        aspect-ratio: 4 / 3;
+      }
+
+      .flip-leaf {
+        left: 0;
+        width: 100%;
+      }
+
+      .flip-front, .flip-back {
+        border-radius: 10px;
+      }
+
+      .main-text {
+        font-size: 19px;
+      }
+
+      .sub-text {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="reader-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-back" id="btn-shelf" type="button">📚 本棚</button>
+        <h1 class="book-heading" id="book-heading">えほん</h1>
+      </div>
+      <button class="settings-toggle-btn" id="btn-settings-toggle" type="button" aria-expanded="false">⚙️ ことば・こえ</button>
+    </header>
+
+    <div class="controls-bar" id="controls-bar">
+      <div class="controls-row">
+        <div class="ctrl-grp">
+          <span class="ctrl-label" id="lbl-read-lang">よむことば</span>
+          <div class="dd-wrap" id="dd-read-lang">
+            <button class="dd-trigger" id="btn-read-lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-read-lang btn-read-lang">
+              <span class="dd-trigger-text">English</span>
+              <span class="dd-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div class="dd-menu" id="menu-read-lang" role="listbox"></div>
+          </div>
+        </div>
+        <div class="ctrl-grp">
+          <span class="ctrl-label" id="lbl-sub-lang">下に出すことば</span>
+          <div class="dd-wrap" id="dd-sub-lang">
+            <button class="dd-trigger" id="btn-sub-lang" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-sub-lang btn-sub-lang">
+              <span class="dd-trigger-text">日本語</span>
+              <span class="dd-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div class="dd-menu" id="menu-sub-lang" role="listbox"></div>
+          </div>
+        </div>
+        <div class="ctrl-grp">
+          <span class="ctrl-label" id="lbl-voice">こえ</span>
+          <div class="dd-wrap" id="dd-voice">
+            <button class="dd-trigger" id="btn-voice" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-voice btn-voice">
+              <span class="dd-trigger-text">読み込み中…</span>
+              <span class="dd-arrow" aria-hidden="true">▾</span>
+            </button>
+            <div class="dd-menu" id="menu-voice" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="ctrl-grp" id="grp-speed">
+          <span class="ctrl-label">はやさ</span>
+          <button class="chip" data-speed="0.75" type="button">ゆっくり</button>
+          <button class="chip on" data-speed="1" type="button">ふつう</button>
+          <button class="chip" data-speed="1.2" type="button">はやい</button>
+        </div>
+        <div class="ctrl-grp" id="grp-auto">
+          <span class="ctrl-label">自動よみ</span>
+          <button class="chip" data-auto="1" type="button">ON</button>
+          <button class="chip on" data-auto="0" type="button">OFF</button>
+        </div>
+      </div>
+
+      <div class="voice-notice" id="voice-notice" role="status" aria-live="polite">
+        <span aria-hidden="true">💬</span>
+        <span id="voice-notice-text">この端末には声がありません</span>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <!-- 高級ハードカバー表紙 -->
+      <section class="cover-view" id="cover-view" aria-label="本の表紙">
+        <div class="closed-book-wrap">
+          <div class="closed-ribbon" id="closed-ribbon" aria-hidden="true"></div>
+          <div class="closed-book" id="closed-book">
+            <div class="closed-gold-border" aria-hidden="true"></div>
+            <span class="corner-metal tl" aria-hidden="true"></span>
+            <span class="corner-metal tr" aria-hidden="true"></span>
+            <span class="corner-metal bl" aria-hidden="true"></span>
+            <span class="corner-metal br" aria-hidden="true"></span>
+            <div class="closed-art">
+              <img id="cover-img" src="" alt="">
+            </div>
+            <div class="closed-plate">
+              <div class="en-title" id="cover-en"></div>
+              <div class="ja-title" id="cover-ja"></div>
+            </div>
+            <button class="closed-open-btn" id="btn-open-cover" type="button">📖 表紙をひらいて よむ ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 見開きページ -->
+      <section class="open-book-frame" id="open-book-frame" aria-label="見開きページ">
+        <span class="corner-metal tl" aria-hidden="true"></span>
+        <span class="corner-metal tr" aria-hidden="true"></span>
+        <span class="corner-metal bl" aria-hidden="true"></span>
+        <span class="corner-metal br" aria-hidden="true"></span>
+        <div class="open-book-ribbon" id="open-book-ribbon" aria-hidden="true"></div>
+
+        <div class="pages-stack-wrap">
+          <div class="pages-stack-left" aria-hidden="true"></div>
+          <div class="pages-stack-right" aria-hidden="true"></div>
+
+          <div class="open-book-pages" id="open-book-pages">
+            <div class="page-panel page-left" id="page-left"></div>
+            <div class="page-panel page-right" id="page-right"></div>
+
+            <div class="under-shade" id="under-shade"></div>
+
+            <!-- 3D めくり途中の紙 -->
+            <div class="flip-leaf" id="flip-leaf">
+              <div class="flip-face flip-front" id="flip-front"></div>
+              <div class="flip-face flip-back" id="flip-back"></div>
+              <div class="flip-curl" id="flip-curl"></div>
+              <div class="flip-shade" id="flip-shade"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- おしまい画面 -->
+      <section class="end-view" id="end-view" aria-label="おしまい">
+        <div class="end-stars" aria-hidden="true">🌟📖🌟</div>
+        <h2>おしまい！</h2>
+        <p id="end-message">さいごまで よく よめました！</p>
+        <div class="end-actions">
+          <button class="btn-big btn-close-book" id="btn-close-to-shelf" type="button">📕 本をとじて 本棚にもどる</button>
+          <button class="btn-big btn-reread" id="btn-reread" type="button">📖 もういちど さいしょから</button>
+        </div>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="ページ操作">
+      <button class="nav-btn" id="btn-prev" type="button">◀ まえ</button>
+      <div class="page-dots-wrap">
+        <div class="page-counter" id="page-counter">表紙</div>
+        <div class="page-progress-bar"><div class="page-progress-fill" id="page-progress-fill"></div></div>
+      </div>
+      <button class="nav-btn" id="btn-next" type="button">つぎ ▶</button>
+    </nav>
+  </div>
+
+  <script src="ehon-common.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const {
+        DEFAULT_LANGUAGES,
+        loadLibrary,
+        matchVoicesForLang,
+        getBookProgress,
+        saveBookProgress,
+        getSettings,
+        saveSettings,
+        esc,
+        pad2
+      } = window.EhonLib;
+
+      const MOTION_PRESETS = [
+        { kb: [1.05, 1.15, -2.5, 1], fx: 'petal' },
+        { kb: [1.14, 1.03, 3, 0], fx: 'water' },
+        { kb: [1.05, 1.16, -3, 1.5], fx: 'water' },
+        { kb: [1.15, 1.04, 0, -1.5], fx: 'spark' },
+        { kb: [1.04, 1.14, 2.5, -1], fx: 'leaf' },
+        { kb: [1.14, 1.04, -3, 0], fx: 'wind' },
+        { kb: [1.05, 1.15, 2, 1.5], fx: 'sun' },
+        { kb: [1.15, 1.04, -2.5, -1], fx: 'petal' },
+        { kb: [1.04, 1.14, 3, 1], fx: 'leaf' },
+        { kb: [1.06, 1.16, -3.5, 0], fx: 'water' },
+        { kb: [1.14, 1.04, 0, 1.5], fx: 'spark' },
+        { kb: [1.04, 1.16, 2, -1.5], fx: 'lantern' }
+      ];
+
+      let book = null;
+      let languages = DEFAULT_LANGUAGES;
+      let storyPages = []; // story.json の元データ
+      const langTextsCache = new Map(); // langCode -> string[]
+      let stage = 'cover'; // 'cover' | 'read' | 'end'
+      let pageIndex = 0;
+      let settings = getSettings();
+      let isFlipping = false;
+      let isPlaying = false;
+      let rafId = 0;
+      let kenBurnsAnim = null;
+      let systemVoices = [];
+      let currentVoiceOptions = [];
+      const videoAvailability = new Map();
+      const audio = new Audio();
+
+      function isMobileLayout() {
+        return window.innerWidth < 760;
+      }
+
+      function getLangMeta(code) {
+        return languages.find((l) => l.code === code) || { code, label: code, bcp47: code, wordHighlight: false };
+      }
+
+      function imgUrl(idx) {
+        return `${book.folder}/${book.imgDir}/p${pad2(idx + 1)}.jpg`;
+      }
+
+      function mp4Url(idx) {
+        return `${book.folder}/${book.imgDir}/p${pad2(idx + 1)}.mp4`;
+      }
+
+      async function loadLanguageTexts(code) {
+        if (!code || code === 'none') return null;
+        if (langTextsCache.has(code)) return langTextsCache.get(code);
+
+        try {
+          const res = await fetch(`${book.folder}/lang/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
+          if (res.ok) {
+            const raw = await res.json();
+            let list = [];
+            if (Array.isArray(raw)) {
+              list = raw.map((item) => (typeof item === 'string' ? item : (item && (item.text || item[code] || '')) || ''));
+            } else if (raw && Array.isArray(raw.pages)) {
+              list = raw.pages.map((item) => (typeof item === 'string' ? item : (item && item.text) || ''));
+            }
+            if (list.length) {
+              langTextsCache.set(code, list);
+              return list;
+            }
+          }
+        } catch {
+          // story.json へフォールバック
+        }
+
+        // story.json にある言語（en, ja など）へのフォールバック
+        const fallbackList = storyPages.map((p) => p[code] || '');
+        if (fallbackList.some(Boolean)) {
+          langTextsCache.set(code, fallbackList);
+          return fallbackList;
+        }
+        return null;
+      }
+
+      function getPageText(code, idx) {
+        if (!code || code === 'none') return '';
+        const cached = langTextsCache.get(code);
+        if (cached && cached[idx] !== undefined && cached[idx] !== '') {
+          return cached[idx];
+        }
+        const p = storyPages[idx];
+        return (p && (p[code] || p.en || p.ja)) || '';
+      }
+
+      async function ensureLanguagesLoaded() {
+        await Promise.all([
+          loadLanguageTexts(settings.readLang),
+          settings.subLang && settings.subLang !== 'none' ? loadLanguageTexts(settings.subLang) : Promise.resolve(null)
+        ]);
+      }
+
+      async function checkVideoExists(idx) {
+        const key = idx + 1;
+        if (videoAvailability.has(key)) return videoAvailability.get(key);
+        const url = mp4Url(idx);
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          const ok = res.ok;
+          videoAvailability.set(key, ok);
+          return ok;
+        } catch {
+          const ok = await new Promise((resolve) => {
+            const v = document.createElement('video');
+            v.preload = 'metadata';
+            v.onloadedmetadata = () => resolve(true);
+            v.onerror = () => resolve(false);
+            v.src = url;
+          });
+          videoAvailability.set(key, ok);
+          return ok;
+        }
+      }
+
+      function preloadNext(idx) {
+        if (idx + 1 < storyPages.length) {
+          const im = new Image();
+          im.src = imgUrl(idx + 1);
+          checkVideoExists(idx + 1);
+        }
+      }
+
+      /* === 声リストの構築と読み上げ === */
+      function refreshSystemVoices() {
+        if ('speechSynthesis' in window) {
+          try {
+            systemVoices = window.speechSynthesis.getVoices() || [];
+          } catch {
+            systemVoices = [];
+          }
+        } else {
+          systemVoices = [];
+        }
+      }
+
+      function buildVoiceOptionsForLang(langCode) {
+        const opts = [];
+        // 1. 事前生成された高品質音声（優先）
+        const fileVoices = (book && book.voicesByLang && book.voicesByLang[langCode]) || [];
+        fileVoices.forEach((v) => {
+          opts.push({
+            key: `file:${v.id}`,
+            type: 'file',
+            dir: v.dir || v.id,
+            label: v.label || v.id
+          });
+        });
+
+        // 2. ブラウザの端末音声（2026-12-05 キャプテン：自然な声に全部変える。作った声がある言葉では端末の声は出さない）
+        if (opts.length) return opts;
+        const langMeta = getLangMeta(langCode);
+        const matched = matchVoicesForLang(systemVoices, langMeta);
+        matched.forEach((sv) => {
+          opts.push({
+            key: `sys:${sv.name}|${sv.lang}`,
+            type: 'sys',
+            voice: sv,
+            label: `${sv.name}（端末の声・${sv.lang}）`
+          });
+        });
+
+        return opts;
+      }
+
+      function closeAllDropdowns() {
+        document.querySelectorAll('.dd-menu.open').forEach((m) => m.classList.remove('open'));
+        document.querySelectorAll('.dd-trigger[aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      }
+
+      function toggleDropdown(btnId, menuId) {
+        const btn = $(btnId);
+        const menu = $(menuId);
+        const willOpen = !menu.classList.contains('open');
+        closeAllDropdowns();
+        if (willOpen) {
+          menu.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      function renderDropdownOptions(menuEl, options, selectedVal, onSelect) {
+        menuEl.innerHTML = '';
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'dd-option' + (opt.value === selectedVal ? ' selected' : '');
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', opt.value === selectedVal ? 'true' : 'false');
+          btn.dataset.value = opt.value;
+          const badgeHtml = opt.badge
+            ? `<span class="dd-option-badge ${opt.hq ? 'is-hq' : ''}">${esc(opt.badge)}</span>`
+            : '';
+          btn.innerHTML = `<span>${opt.value === selectedVal ? '✓ ' : ''}${esc(opt.label)}</span>${badgeHtml}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeAllDropdowns();
+            onSelect(opt.value);
+          });
+          menuEl.appendChild(btn);
+        });
+      }
+
+      function populateLanguageSelects() {
+        if (!languages.some((l) => l.code === settings.readLang)) {
+          settings = saveSettings({ readLang: languages[0].code });
+        }
+        if (settings.subLang !== 'none' && !languages.some((l) => l.code === settings.subLang)) {
+          settings = saveSettings({ subLang: 'none' });
+        }
+
+        const readOptions = languages.map((l) => ({ value: l.code, label: l.label }));
+        const subOptions = [{ value: 'none', label: 'なし（出さない）' }, ...readOptions];
+
+        $('btn-read-lang').querySelector('.dd-trigger-text').textContent = getLangMeta(settings.readLang).label;
+        $('btn-sub-lang').querySelector('.dd-trigger-text').textContent =
+          settings.subLang === 'none' ? 'なし（出さない）' : getLangMeta(settings.subLang).label;
+
+        renderDropdownOptions($('menu-read-lang'), readOptions, settings.readLang, async (val) => {
+          stopAudio();
+          settings = saveSettings({ readLang: val });
+          populateLanguageSelects();
+          populateVoiceSelect();
+          await ensureLanguagesLoaded();
+          if (stage === 'read') renderRightPage(pageIndex);
+        });
+
+        renderDropdownOptions($('menu-sub-lang'), subOptions, settings.subLang, async (val) => {
+          settings = saveSettings({ subLang: val });
+          populateLanguageSelects();
+          await ensureLanguagesLoaded();
+          if (stage === 'read') renderRightPage(pageIndex);
+        });
+      }
+
+      function populateVoiceSelect() {
+        refreshSystemVoices();
+        const langCode = settings.readLang;
+        const langMeta = getLangMeta(langCode);
+        currentVoiceOptions = buildVoiceOptionsForLang(langCode);
+
+        const voiceBtn = $('btn-voice');
+        const voiceBtnText = voiceBtn.querySelector('.dd-trigger-text');
+        const voiceMenu = $('menu-voice');
+        const notice = $('voice-notice');
+        const noticeText = $('voice-notice-text');
+
+        if (!currentVoiceOptions.length) {
+          voiceBtnText.textContent = 'この端末には声がありません';
+          voiceBtn.classList.add('is-empty-voice');
+          voiceMenu.innerHTML = `<div class="dd-empty-note">「${esc(langMeta.label)}」は、この端末には声がありません。<br>文字でそのままお楽しみいただけます。</div>`;
+          noticeText.textContent = `「${langMeta.label}」は、この端末には声がありません（文字で楽しめます）`;
+          notice.classList.add('visible');
+        } else {
+          voiceBtn.classList.remove('is-empty-voice');
+          notice.classList.remove('visible');
+
+          const savedKey = settings.voicesByLang && settings.voicesByLang[langCode];
+          const validSaved = currentVoiceOptions.find((o) => o.key === savedKey);
+          const chosen = validSaved || currentVoiceOptions[0];
+          if (!validSaved) {
+            settings = saveSettings({ voicesByLang: { [langCode]: chosen.key } });
+          }
+
+          voiceBtnText.textContent = chosen.label;
+          const ddOpts = currentVoiceOptions.map((o) => ({
+            value: o.key,
+            label: o.label,
+            badge: o.type === 'file' ? 'えほん音声' : '端末',
+            hq: o.type === 'file'
+          }));
+
+          renderDropdownOptions(voiceMenu, ddOpts, chosen.key, (val) => {
+            settings = saveSettings({ voicesByLang: { [langCode]: val } });
+            populateVoiceSelect();
+            if (stage === 'read' && isPlaying) {
+              stopAudio();
+              playCurrentAudio();
+            }
+          });
+        }
+        updatePlayButtonState();
+      }
+
+      function getSelectedVoiceOption() {
+        if (!currentVoiceOptions.length) return null;
+        const savedKey = settings.voicesByLang && settings.voicesByLang[settings.readLang];
+        return currentVoiceOptions.find((o) => o.key === savedKey) || currentVoiceOptions[0];
+      }
+
+      function stopAudio() {
+        audio.pause();
+        audio.currentTime = 0;
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isPlaying = false;
+        clearWordHighlight();
+        updatePlayButtonState();
+      }
+
+      function clearWordHighlight() {
+        document.querySelectorAll('.main-text .w.hi').forEach((el) => el.classList.remove('hi'));
+      }
+
+      function updatePlayButtonState() {
+        const btn = $('btn-play-page');
+        if (!btn) return;
+        const hasVoice = currentVoiceOptions.length > 0;
+        btn.classList.toggle('playing', isPlaying);
+        btn.classList.toggle('no-voice', !hasVoice);
+        if (!hasVoice) {
+          btn.innerHTML = '🔇 この端末には声がありません';
+        } else {
+          btn.innerHTML = isPlaying ? '⏹ とめる' : '🔊 よむ';
+        }
+      }
+
+      function highlightWordAtCharIndex(charIndex) {
+        const words = document.querySelectorAll('#page-right .main-text .w');
+        if (!words.length) return;
+        let target = null;
+        for (const w of words) {
+          const start = Number(w.dataset.start);
+          const end = Number(w.dataset.end);
+          if (charIndex >= start && charIndex < end) {
+            target = w;
+            break;
+          }
+          if (start <= charIndex) target = w;
+        }
+        words.forEach((w) => w.classList.toggle('hi', w === target));
+      }
+
+      function speakWithBrowserVoice(voiceOpt) {
+        if (!('speechSynthesis' in window) || !voiceOpt || !voiceOpt.voice) {
+          isPlaying = false;
+          updatePlayButtonState();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const text = getPageText(settings.readLang, pageIndex);
+        if (!text) {
+          isPlaying = false;
+          updatePlayButtonState();
+          return;
+        }
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.voice = voiceOpt.voice;
+        utt.lang = voiceOpt.voice.lang || getLangMeta(settings.readLang).bcp47;
+        utt.rate = settings.speed;
+
+        const langMeta = getLangMeta(settings.readLang);
+        if (langMeta.wordHighlight) {
+          utt.onboundary = (ev) => {
+            if (ev.name === 'word' || ev.charIndex !== undefined) {
+              highlightWordAtCharIndex(ev.charIndex || 0);
+            }
+          };
+        }
+        utt.onend = () => {
+          isPlaying = false;
+          clearWordHighlight();
+          updatePlayButtonState();
+        };
+        utt.onerror = () => {
+          isPlaying = false;
+          clearWordHighlight();
+          updatePlayButtonState();
+        };
+        isPlaying = true;
+        updatePlayButtonState();
+        window.speechSynthesis.speak(utt);
+      }
+
+      function playCurrentAudio() {
+        if (!storyPages[pageIndex]) return;
+        if (isPlaying) {
+          stopAudio();
+          return;
+        }
+
+        const voiceOpt = getSelectedVoiceOption();
+        if (!voiceOpt) {
+          const notice = $('voice-notice');
+          notice.classList.add('visible');
+          return;
+        }
+
+        if (voiceOpt.type === 'file') {
+          const src = `${book.folder}/${voiceOpt.dir}/p${pad2(pageIndex + 1)}.mp3`;
+          audio.src = src;
+          audio.playbackRate = settings.speed;
+          audio.preservesPitch = true;
+          isPlaying = true;
+          updatePlayButtonState();
+          audio.play().catch(() => {
+            // MP3 が無い場合のみ端末の声にフォールバック
+            const sysOpt = currentVoiceOptions.find((o) => o.type === 'sys');
+            if (sysOpt) {
+              speakWithBrowserVoice(sysOpt);
+            } else {
+              isPlaying = false;
+              updatePlayButtonState();
+            }
+          });
+        } else {
+          speakWithBrowserVoice(voiceOpt);
+        }
+      }
+
+      audio.ontimeupdate = () => {
+        const langMeta = getLangMeta(settings.readLang);
+        if (!langMeta.wordHighlight) return;
+        const words = document.querySelectorAll('#page-right .main-text .w');
+        if (!audio.duration || !words.length) return;
+        const k = Math.min(words.length - 1, Math.floor((audio.currentTime / audio.duration) * words.length));
+        words.forEach((w, idx) => w.classList.toggle('hi', idx === k));
+      };
+
+      audio.onended = () => {
+        isPlaying = false;
+        clearWordHighlight();
+        updatePlayButtonState();
+      };
+
+      audio.onerror = () => {
+        if (!isPlaying) return;
+        const sysOpt = currentVoiceOptions.find((o) => o.type === 'sys');
+        if (sysOpt) {
+          speakWithBrowserVoice(sysOpt);
+        } else {
+          isPlaying = false;
+          clearWordHighlight();
+          updatePlayButtonState();
+        }
+      };
+
+      /* === 絵・動画と装飾エフェクト === */
+      function stopCanvasFx() {
+        cancelAnimationFrame(rafId);
+        if (kenBurnsAnim) {
+          kenBurnsAnim.cancel();
+          kenBurnsAnim = null;
+        }
+      }
+
+      function startFx(cv, fx) {
+        cancelAnimationFrame(rafId);
+        const c = cv.getContext('2d');
+        if (!c) return;
+        const fit = () => {
+          const dpr = window.devicePixelRatio || 1;
+          cv.width = Math.max(1, cv.clientWidth * dpr);
+          cv.height = Math.max(1, cv.clientHeight * dpr);
+        };
+        fit();
+        const dpr = window.devicePixelRatio || 1;
+        const W = () => cv.width;
+        const H = () => cv.height;
+        const R = Math.random;
+        const parts = [];
+        const make = () => {
+          const w = W(), h = H();
+          switch (fx) {
+            case 'petal': return { x: R() * w, y: -10, vx: 0.4 + R() * 0.6, vy: 0.6 + R() * 0.8, r: (4 + R() * 4) * dpr, a: R() * 6, col: 'rgba(245,170,185,.82)' };
+            case 'leaf': return { x: R() * w, y: -10, vx: -0.3 + R() * 0.9, vy: 0.5 + R() * 0.7, r: (4 + R() * 4) * dpr, a: R() * 6, col: 'rgba(150,185,110,.78)' };
+            case 'water': return { x: R() * w, y: h * (0.62 + R() * 0.36), r: 1 + R() * 2.5, life: 0, max: 50 + R() * 60, col: '255,255,255' };
+            case 'wind': return { x: -40, y: R() * h * 0.8, vx: 2 + R() * 2, len: (36 + R() * 50) * dpr, life: 0, max: 120 };
+            case 'lantern': return { x: R() * w, y: h + 10, vy: -(0.3 + R() * 0.5) * dpr, r: (3 + R() * 3.5) * dpr, life: 0, max: 400, col: '255,190,110' };
+            default: return { x: R() * w, y: R() * h, r: 1 + R() * 2.2, life: 0, max: 60 + R() * 80, col: fx === 'sun' ? '255,220,140' : '255,240,170' };
+          }
+        };
+        const N = { petal: 22, leaf: 18, water: 32, spark: 24, sun: 28, wind: 8, lantern: 20 }[fx] || 0;
+        function loop() {
+          const w = W(), h = H();
+          c.clearRect(0, 0, w, h);
+          while (parts.length < N) parts.push(make());
+          parts.forEach((p, k) => {
+            if (fx === 'petal' || fx === 'leaf') {
+              p.x += p.vx * dpr + Math.sin(p.a += 0.03) * 0.6;
+              p.y += p.vy * dpr;
+              c.save();
+              c.translate(p.x, p.y);
+              c.rotate(p.a);
+              c.fillStyle = p.col;
+              c.beginPath();
+              c.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+              c.fill();
+              c.restore();
+              if (p.y > h + 20) parts[k] = make();
+            } else if (fx === 'wind') {
+              p.x += p.vx * dpr;
+              c.strokeStyle = 'rgba(255,255,255,.5)';
+              c.lineWidth = 1.5 * dpr;
+              c.beginPath();
+              c.moveTo(p.x, p.y);
+              c.quadraticCurveTo(p.x + p.len / 2, p.y - 6 * dpr, p.x + p.len, p.y);
+              c.stroke();
+              if (p.x > w + 50) parts[k] = make();
+            } else if (fx === 'lantern') {
+              p.y += p.vy;
+              p.x += Math.sin(p.y / 40) * 0.3;
+              const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+              g.addColorStop(0, `rgba(${p.col},.85)`);
+              g.addColorStop(1, `rgba(${p.col},0)`);
+              c.fillStyle = g;
+              c.beginPath();
+              c.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+              c.fill();
+              if (p.y < -20) parts[k] = make();
+            } else {
+              p.life++;
+              const a = Math.sin((Math.PI * p.life) / p.max);
+              c.fillStyle = `rgba(${p.col},${a * 0.85})`;
+              c.beginPath();
+              c.arc(p.x, p.y, p.r * dpr, 0, Math.PI * 2);
+              c.fill();
+              if (p.life > p.max) parts[k] = make();
+            }
+          });
+          rafId = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      function buildLeftStaticHtml(idx) {
+        const src = imgUrl(idx);
+        const hasVid = videoAvailability.get(idx + 1);
+        return `
+          <div class="art-stage">
+            ${hasVid ? '<span class="media-badge">🎬 うごくページ</span>' : ''}
+            <img class="still-img" src="${esc(src)}" alt="${esc(book.titleJa)} ${idx + 1}ページ" onerror="this.style.display='none';if(this.parentNode&&!this.parentNode.querySelector('.art-placeholder')){this.parentNode.insertAdjacentHTML('beforeend','<div class=&quot;art-placeholder&quot;>🎨 絵は準備中です（${idx + 1}ページ）</div>')}">
+          </div>
+          <div class="left-caption">
+            <span>${esc(book.titleJa || book.title)}</span>
+            <span>${idx + 1} / ${storyPages.length} ページ</span>
+          </div>
+        `;
+      }
+
+      function formatMainTextHtml(text, langMeta) {
+        if (!langMeta.wordHighlight) {
+          return esc(text);
+        }
+        // スペース区切りで単語ラップしつつ、charIndex 範囲も付与
+        const parts = text.split(/(\s+)/);
+        let cursor = 0;
+        return parts.map((tok) => {
+          const start = cursor;
+          cursor += tok.length;
+          if (!tok || /^\s+$/.test(tok)) {
+            return tok;
+          }
+          return `<span class="w" data-start="${start}" data-end="${cursor}">${esc(tok)}</span>`;
+        }).join('');
+      }
+
+      function buildRightStaticHtml(idx, withPlayButton = true) {
+        const readMeta = getLangMeta(settings.readLang);
+        const subMeta = settings.subLang && settings.subLang !== 'none' ? getLangMeta(settings.subLang) : null;
+        const mainText = getPageText(settings.readLang, idx);
+        const subText = subMeta ? getPageText(subMeta.code, idx) : '';
+
+        const mainHtml = formatMainTextHtml(mainText, readMeta);
+        const hasVoice = currentVoiceOptions.length > 0;
+        const btnClass = !hasVoice ? 'no-voice' : (isPlaying ? 'playing' : '');
+        const btnLabel = !hasVoice ? '🔇 この端末には声がありません' : (isPlaying ? '⏹ とめる' : '🔊 よむ');
+
+        const btnHtml = withPlayButton
+          ? `<div class="read-cta-row">
+               <button class="btn-read-aloud ${btnClass}" id="btn-play-page" type="button">${btnLabel}</button>
+             </div>`
+          : '';
+
+        const langBadge = subMeta ? `${readMeta.label} ＋ ${subMeta.label}` : readMeta.label;
+
+        return `
+          <div class="text-header">
+            <span class="page-pill">Page ${idx + 1}</span>
+            <span class="lang-tag-pill">${esc(langBadge)}</span>
+          </div>
+          <div class="story-body">
+            <div class="main-text" lang="${esc(readMeta.bcp47)}">${mainHtml}</div>
+            ${subMeta && subText ? `<div class="sub-text" lang="${esc(subMeta.bcp47)}">${esc(subText)}</div>` : ''}
+          </div>
+          ${btnHtml}
+        `;
+      }
+
+      async function mountLeftMedia(idx) {
+        stopCanvasFx();
+        const leftPanel = $('page-left');
+        leftPanel.innerHTML = buildLeftStaticHtml(idx);
+        const stageEl = leftPanel.querySelector('.art-stage');
+        const hasVid = await checkVideoExists(idx);
+        if (idx !== pageIndex || stage !== 'read') return;
+
+        if (hasVid) {
+          stageEl.classList.add('is-video');
+          stageEl.innerHTML = '<span class="media-badge">🎬 うごくページ</span>';
+          const v = document.createElement('video');
+          v.src = mp4Url(idx);
+          v.poster = imgUrl(idx);
+          v.muted = true;
+          v.loop = true;
+          v.autoplay = true;
+          v.playsInline = true;
+          v.onerror = () => {
+            videoAvailability.set(idx + 1, false);
+            mountStillArt(stageEl, idx);
+          };
+          stageEl.appendChild(v);
+          v.play().catch(() => {});
+        } else {
+          mountStillArt(stageEl, idx);
+        }
+      }
+
+      function mountStillArt(stageEl, idx) {
+        stageEl.classList.remove('is-video');
+        stageEl.innerHTML = '';
+        const layer = document.createElement('div');
+        layer.className = 'layer';
+        const url = imgUrl(idx);
+        const im = new Image();
+        im.onload = () => {
+          layer.style.backgroundImage = `url(${url})`;
+        };
+        im.onerror = () => {
+          stageEl.innerHTML = `<div class="art-placeholder">🎨 絵は準備中です（${idx + 1}ページ）</div>`;
+        };
+        im.src = url;
+        stageEl.appendChild(layer);
+
+        const cv = document.createElement('canvas');
+        cv.className = 'fx-canvas';
+        stageEl.appendChild(cv);
+
+        const m = MOTION_PRESETS[idx % MOTION_PRESETS.length];
+        if (layer.animate) {
+          kenBurnsAnim = layer.animate(
+            [
+              { transform: `scale(${m.kb[0]}) translate(0, 0)` },
+              { transform: `scale(${m.kb[1]}) translate(${m.kb[2]}%, ${m.kb[3]}%)` }
+            ],
+            { duration: 14000, easing: 'ease-in-out', fill: 'both', direction: 'alternate', iterations: Infinity }
+          );
+        }
+        startFx(cv, m.fx);
+      }
+
+      function renderRightPage(idx) {
+        const rightPanel = $('page-right');
+        rightPanel.innerHTML = buildRightStaticHtml(idx, true);
+        const playBtn = $('btn-play-page');
+        if (playBtn) {
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            playCurrentAudio();
+          });
+        }
+      }
+
+      async function renderCurrentSpread(autoRead = false) {
+        stage = 'read';
+        $('cover-view').classList.remove('active');
+        $('end-view').classList.remove('active');
+        $('open-book-frame').classList.add('active');
+        $('bottom-nav').style.visibility = 'visible';
+
+        await ensureLanguagesLoaded();
+        mountLeftMedia(pageIndex);
+        renderRightPage(pageIndex);
+        preloadNext(pageIndex);
+        updateNavUi();
+
+        saveBookProgress(book.id, pageIndex, storyPages.length, false);
+
+        if (autoRead && settings.autoPlay) {
+          playCurrentAudio();
+        }
+      }
+
+      function showCoverView(closingAnim = false) {
+        stopAudio();
+        stopCanvasFx();
+        stage = 'cover';
+        $('open-book-frame').classList.remove('active');
+        $('end-view').classList.remove('active');
+        $('cover-view').classList.add('active');
+        const closed = $('closed-book');
+        closed.classList.remove('is-opening', 'is-closing-in');
+        if (closingAnim) {
+          void closed.offsetWidth;
+          closed.classList.add('is-closing-in');
+        }
+        updateNavUi();
+      }
+
+      function showEndView() {
+        stopAudio();
+        stopCanvasFx();
+        stage = 'end';
+        $('open-book-frame').classList.remove('active');
+        $('cover-view').classList.remove('active');
+        $('end-view').classList.add('active');
+        $('end-message').textContent = `『${book.titleJa || book.title}』を さいごまで よく よめました！`;
+        saveBookProgress(book.id, storyPages.length - 1, storyPages.length, true);
+        updateNavUi();
+      }
+
+      function openFromCover(targetIndex = 0) {
+        const closed = $('closed-book');
+        closed.classList.add('is-opening');
+        setTimeout(() => {
+          pageIndex = Math.max(0, Math.min(storyPages.length - 1, targetIndex));
+          renderCurrentSpread(false);
+        }, 360);
+      }
+
+      function closeBookToShelf() {
+        showCoverView(true);
+        setTimeout(() => {
+          window.location.href = 'shelf.html';
+        }, 650);
+      }
+
+      function updateNavUi() {
+        const prevBtn = $('btn-prev');
+        const nextBtn = $('btn-next');
+        const counter = $('page-counter');
+        const fill = $('page-progress-fill');
+
+        if (stage === 'cover') {
+          prevBtn.disabled = true;
+          prevBtn.textContent = '◀ まえ';
+          nextBtn.disabled = false;
+          nextBtn.classList.remove('is-finish');
+          nextBtn.textContent = 'ひらく ▶';
+          counter.textContent = '表紙';
+          fill.style.width = '0%';
+          return;
+        }
+
+        if (stage === 'end') {
+          prevBtn.disabled = false;
+          prevBtn.textContent = '◀ さいごのページ';
+          nextBtn.disabled = true;
+          nextBtn.classList.remove('is-finish');
+          nextBtn.textContent = 'おしまい';
+          counter.textContent = 'おしまい';
+          fill.style.width = '100%';
+          return;
+        }
+
+        prevBtn.disabled = false;
+        prevBtn.textContent = pageIndex === 0 ? '◀ 表紙' : '◀ まえ';
+        nextBtn.disabled = false;
+        if (pageIndex === storyPages.length - 1) {
+          nextBtn.classList.add('is-finish');
+          nextBtn.textContent = '✨ おしまい ▶';
+        } else {
+          nextBtn.classList.remove('is-finish');
+          nextBtn.textContent = 'つぎ ▶';
+        }
+        counter.textContent = `${pageIndex + 1} / ${storyPages.length}`;
+        fill.style.width = `${Math.round(((pageIndex + 1) / storyPages.length) * 100)}%`;
+      }
+
+      /* === 3D めくりエンジン（紙の柔らかい曲がりと影つき） === */
+      const flipLeaf = $('flip-leaf');
+      const flipFront = $('flip-front');
+      const flipBack = $('flip-back');
+      const flipCurl = $('flip-curl');
+      const flipShade = $('flip-shade');
+      const underShade = $('under-shade');
+
+      function applyFlipProgress(progress, direction) {
+        const clamped = Math.max(0, Math.min(1, progress));
+        const angle = direction === 1 ? -180 * clamped : -180 * (1 - clamped);
+        const bend = Math.sin(clamped * Math.PI); // めくり中央で1.0
+        const skewDeg = (direction === 1 ? -1 : 1) * (bend * 4.2);
+        const scaleX = 1 - bend * 0.04;
+
+        flipLeaf.style.transform = `rotateY(${angle}deg) skewY(${skewDeg.toFixed(2)}deg) scaleX(${scaleX.toFixed(4)})`;
+
+        // 紙の柔らかい曲がりの光沢と縁影
+        flipCurl.style.opacity = Math.max(0.2, bend).toFixed(3);
+        const sheenPos = Math.round(28 + clamped * 44);
+        flipCurl.style.background = `linear-gradient(90deg, rgba(45,25,8,${(bend * 0.24).toFixed(3)}) 0%, rgba(255,252,240,${(bend * 0.48).toFixed(3)}) ${sheenPos}%, rgba(55,30,10,${(bend * 0.22).toFixed(3)}) 100%)`;
+
+        flipShade.style.background = `rgba(30, 16, 6, ${(bend * 0.14).toFixed(3)})`;
+        // 下敷きのページへ落ちる柔らかいグラデーション影
+        const sideGrad = angle > -90
+          ? `linear-gradient(90deg, transparent 48%, rgba(28,14,4,${(bend * 0.30).toFixed(3)}) 53%, rgba(28,14,4,${(bend * 0.10).toFixed(3)}) 70%, transparent 92%)`
+          : `linear-gradient(90deg, transparent 8%, rgba(28,14,4,${(bend * 0.10).toFixed(3)}) 30%, rgba(28,14,4,${(bend * 0.30).toFixed(3)}) 47%, transparent 52%)`;
+        underShade.style.background = sideGrad;
+      }
+
+      function setupFlipFaces(fromIdx, toIdx, direction) {
+        const mobile = isMobileLayout();
+        if (direction === 1) {
+          if (mobile) {
+            flipFront.innerHTML = `<div class="page-panel page-left">${buildLeftStaticHtml(fromIdx)}</div><div class="page-panel page-right">${buildRightStaticHtml(fromIdx, false)}</div>`;
+            flipBack.innerHTML = `<div class="page-panel page-left">${buildLeftStaticHtml(toIdx)}</div><div class="page-panel page-right">${buildRightStaticHtml(toIdx, false)}</div>`;
+          } else {
+            flipFront.innerHTML = `<div class="page-panel page-right" style="height:100%">${buildRightStaticHtml(fromIdx, false)}</div>`;
+            flipBack.innerHTML = `<div class="page-panel page-left" style="height:100%">${buildLeftStaticHtml(toIdx)}</div>`;
+          }
+          renderRightPage(toIdx);
+          if (mobile) mountLeftMedia(toIdx);
+        } else {
+          if (mobile) {
+            flipFront.innerHTML = `<div class="page-panel page-left">${buildLeftStaticHtml(toIdx)}</div><div class="page-panel page-right">${buildRightStaticHtml(toIdx, false)}</div>`;
+            flipBack.innerHTML = `<div class="page-panel page-left">${buildLeftStaticHtml(fromIdx)}</div><div class="page-panel page-right">${buildRightStaticHtml(fromIdx, false)}</div>`;
+          } else {
+            flipFront.innerHTML = `<div class="page-panel page-right" style="height:100%">${buildRightStaticHtml(toIdx, false)}</div>`;
+            flipBack.innerHTML = `<div class="page-panel page-left" style="height:100%">${buildLeftStaticHtml(fromIdx)}</div>`;
+          }
+          mountLeftMedia(toIdx);
+          if (mobile) renderRightPage(toIdx);
+        }
+      }
+
+      function animateFlip(direction, startProgress = 0) {
+        if (isFlipping) return;
+        const targetIdx = pageIndex + direction;
+        if (targetIdx < 0) {
+          showCoverView(true);
+          return;
+        }
+        if (targetIdx >= storyPages.length) {
+          showEndView();
+          return;
+        }
+
+        stopAudio();
+        isFlipping = true;
+        const fromIdx = pageIndex;
+
+        if (startProgress === 0) {
+          setupFlipFaces(fromIdx, targetIdx, direction);
+          flipLeaf.classList.remove('is-animating');
+          flipLeaf.classList.add('active');
+          underShade.classList.add('active');
+          applyFlipProgress(0, direction);
+          void flipLeaf.offsetWidth;
+        }
+
+        flipLeaf.classList.add('is-animating');
+        applyFlipProgress(1, direction);
+
+        setTimeout(() => {
+          flipLeaf.classList.remove('active', 'is-animating');
+          underShade.classList.remove('active');
+          pageIndex = targetIdx;
+          isFlipping = false;
+          renderCurrentSpread(true);
+        }, 520);
+      }
+
+      function cancelFlip(direction) {
+        flipLeaf.classList.add('is-animating');
+        applyFlipProgress(0, direction);
+        setTimeout(() => {
+          flipLeaf.classList.remove('active', 'is-animating');
+          underShade.classList.remove('active');
+          isFlipping = false;
+          renderCurrentSpread(false);
+        }, 320);
+      }
+
+      let dragState = null;
+
+      function initSwipeFlip() {
+        const frame = $('open-book-frame');
+        frame.addEventListener('pointerdown', (e) => {
+          if (stage !== 'read' || isFlipping) return;
+          if (e.button && e.button !== 0) return;
+          if (e.target.closest('button, a, input, select')) return;
+
+          dragState = {
+            pointerId: e.pointerId,
+            startX: e.clientX,
+            startY: e.clientY,
+            direction: 0,
+            progress: 0,
+            started: false,
+            startTime: performance.now()
+          };
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!dragState || e.pointerId !== dragState.pointerId) return;
+          const dx = e.clientX - dragState.startX;
+          const dy = e.clientY - dragState.startY;
+
+          if (!dragState.started) {
+            if (Math.abs(dx) < 12) return;
+            if (Math.abs(dy) > Math.abs(dx) * 1.2) {
+              dragState = null;
+              return;
+            }
+            const dir = dx < 0 ? 1 : -1;
+            const nextIdx = pageIndex + dir;
+            if (nextIdx < 0 || nextIdx >= storyPages.length) {
+              dragState.direction = dir;
+              dragState.edgeOnly = true;
+              dragState.started = true;
+              return;
+            }
+            dragState.started = true;
+            dragState.direction = dir;
+            stopAudio();
+            setupFlipFaces(pageIndex, nextIdx, dir);
+            flipLeaf.classList.remove('is-animating');
+            flipLeaf.classList.add('active');
+            underShade.classList.add('active');
+          }
+
+          if (dragState.edgeOnly) return;
+
+          const span = Math.max(180, $('open-book-pages').clientWidth * 0.6);
+          const raw = dragState.direction === 1 ? -dx / span : dx / span;
+          dragState.progress = Math.max(0.02, Math.min(0.98, raw));
+          applyFlipProgress(dragState.progress, dragState.direction);
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!dragState || e.pointerId !== dragState.pointerId) return;
+          const st = dragState;
+          dragState = null;
+          if (!st.started) return;
+
+          if (st.edgeOnly) {
+            const dx = e.clientX - st.startX;
+            if (st.direction === 1 && dx < -48) showEndView();
+            else if (st.direction === -1 && dx > 48) showCoverView(true);
+            return;
+          }
+
+          const elapsed = performance.now() - st.startTime;
+          const quickFlick = elapsed < 260 && st.progress > 0.08;
+          if (st.progress >= 0.24 || quickFlick) {
+            isFlipping = true;
+            flipLeaf.classList.add('is-animating');
+            applyFlipProgress(1, st.direction);
+            const nextIdx = pageIndex + st.direction;
+            setTimeout(() => {
+              flipLeaf.classList.remove('active', 'is-animating');
+              underShade.classList.remove('active');
+              pageIndex = nextIdx;
+              isFlipping = false;
+              renderCurrentSpread(true);
+            }, 460);
+          } else {
+            cancelFlip(st.direction);
+          }
+        });
+
+        window.addEventListener('pointercancel', () => {
+          if (dragState && dragState.started && !dragState.edgeOnly) {
+            cancelFlip(dragState.direction);
+          }
+          dragState = null;
+        });
+      }
+
+      function goPrev() {
+        if (stage === 'end') {
+          pageIndex = storyPages.length - 1;
+          renderCurrentSpread(false);
+          return;
+        }
+        if (stage === 'read') animateFlip(-1);
+      }
+
+      function goNext() {
+        if (stage === 'cover') {
+          openFromCover(0);
+          return;
+        }
+        if (stage === 'read') animateFlip(1);
+      }
+
+      function applySettingsChips() {
+        document.querySelectorAll('#grp-speed .chip').forEach((b) => {
+          b.classList.toggle('on', Number(b.dataset.speed) === Number(settings.speed));
+        });
+        document.querySelectorAll('#grp-auto .chip').forEach((b) => {
+          b.classList.toggle('on', (b.dataset.auto === '1') === Boolean(settings.autoPlay));
+        });
+      }
+
+      function bindControls() {
+        $('btn-shelf').addEventListener('click', () => {
+          stopAudio();
+          if (stage === 'read') saveBookProgress(book.id, pageIndex, storyPages.length, false);
+          window.location.href = 'shelf.html';
+        });
+
+        $('btn-settings-toggle').addEventListener('click', () => {
+          const bar = $('controls-bar');
+          const open = bar.classList.toggle('open');
+          $('btn-settings-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        $('btn-open-cover').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openFromCover(0);
+        });
+        $('closed-book').addEventListener('click', () => openFromCover(0));
+
+        $('btn-prev').addEventListener('click', goPrev);
+        $('btn-next').addEventListener('click', goNext);
+
+        $('btn-close-to-shelf').addEventListener('click', closeBookToShelf);
+        $('btn-reread').addEventListener('click', () => {
+          pageIndex = 0;
+          saveBookProgress(book.id, 0, storyPages.length, false);
+          renderCurrentSpread(false);
+        });
+
+        $('btn-read-lang').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleDropdown('btn-read-lang', 'menu-read-lang');
+        });
+        $('btn-sub-lang').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleDropdown('btn-sub-lang', 'menu-sub-lang');
+        });
+        $('btn-voice').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleDropdown('btn-voice', 'menu-voice');
+        });
+
+        document.addEventListener('click', closeAllDropdowns);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeAllDropdowns();
+        });
+
+        document.querySelectorAll('#grp-speed .chip').forEach((b) => {
+          b.addEventListener('click', () => {
+            settings = saveSettings({ speed: Number(b.dataset.speed) });
+            applySettingsChips();
+            audio.playbackRate = settings.speed;
+          });
+        });
+
+        document.querySelectorAll('#grp-auto .chip').forEach((b) => {
+          b.addEventListener('click', () => {
+            settings = saveSettings({ autoPlay: b.dataset.auto === '1' });
+            applySettingsChips();
+          });
+        });
+
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            if (book) populateVoiceSelect();
+          };
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.target && ['SELECT', 'INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goNext();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goPrev();
+          } else if (e.key === ' ' && stage === 'read') {
+            e.preventDefault();
+            playCurrentAudio();
+          }
+        });
+      }
+
+      async function init() {
+        bindControls();
+        initSwipeFlip();
+
+        try {
+          const lib = await loadLibrary();
+          const params = new URLSearchParams(window.location.search);
+          const bookId = params.get('b');
+          const readyBooks = lib.books.filter((b) => !b.comingSoon);
+          book = (bookId ? readyBooks.find((b) => b.id === bookId) : readyBooks[0]) || null;
+
+          if (!book) {
+            $('stage-wrap').innerHTML = `
+              <div style="background:#fffaf0;padding:24px;border-radius:18px;border:2px solid #e0c7a4;text-align:center;">
+                <p style="font-size:18px;font-weight:800;">えほんが みつかりませんでした。</p>
+                <a href="shelf.html" class="btn-back" style="text-decoration:none;">📚 本棚にもどる</a>
+              </div>`;
+            $('bottom-nav').style.display = 'none';
+            return;
+          }
+
+          languages = book.languages || lib.languages || DEFAULT_LANGUAGES;
+          document.documentElement.style.setProperty('--cover-color', book.spineColor);
+          document.documentElement.style.setProperty('--cover-accent', book.spineAccent);
+          if (book.ribbonColor) {
+            const ribGrad = `linear-gradient(90deg, ${book.ribbonColor}, #d94a5c 48%, ${book.ribbonColor})`;
+            $('closed-ribbon').style.background = ribGrad;
+            $('open-book-ribbon').style.background = ribGrad;
+          }
+
+          document.title = `${book.title}（${book.titleJa}） - 世界の言葉でよめるえほん`;
+          $('book-heading').textContent = `${book.titleJa} — ${book.title}`;
+          const coverImg = $('cover-img');
+          const oldCoverPh = coverImg.parentElement.querySelector('.cover-placeholder');
+          if (oldCoverPh) oldCoverPh.remove();
+          coverImg.style.display = '';
+          coverImg.onerror = () => {
+            coverImg.style.display = 'none';
+            if (!coverImg.parentElement.querySelector('.cover-placeholder')) {
+              const ph = document.createElement('div');
+              ph.className = 'cover-placeholder';
+              ph.innerHTML = `<div style="font-size:36px">🎨</div><div>表紙の絵は準備中です</div>`;
+              coverImg.parentElement.appendChild(ph);
+            }
+          };
+          coverImg.src = book.cover;
+          coverImg.alt = `${book.titleJa} 表紙`;
+          $('cover-en').textContent = book.title;
+          $('cover-ja').textContent = book.titleJa;
+
+          const storyRes = await fetch(`${book.folder}/story.json`, { cache: 'no-store' });
+          if (!storyRes.ok) throw new Error('story.json を読み込めませんでした');
+          storyPages = await storyRes.json();
+
+          // URL クエリでの言語上書き対応（未指定時は保存された設定のまま）
+          const readParam = params.get('read');
+          const subParam = params.get('sub');
+          if (readParam && languages.some((l) => l.code === readParam)) {
+            settings = saveSettings({ readLang: readParam });
+          }
+          if (subParam && (subParam === 'none' || languages.some((l) => l.code === subParam))) {
+            settings = saveSettings({ subLang: subParam });
+          }
+
+          populateLanguageSelects();
+          populateVoiceSelect();
+          applySettingsChips();
+          await ensureLanguagesLoaded();
+
+          const pParam = Number(params.get('p'));
+          const openParam = params.get('open');
+          const saved = getBookProgress(book.id);
+
+          let startIdx = 0;
+          if (Number.isFinite(pParam) && pParam >= 1 && pParam <= storyPages.length) {
+            startIdx = pParam - 1;
+          } else if (saved && !saved.finished && saved.page > 0 && saved.page < storyPages.length) {
+            startIdx = saved.page;
+          }
+
+          if (params.get('view') === 'end') {
+            showEndView();
+          } else if (openParam === '1') {
+            showCoverView(false);
+            setTimeout(() => openFromCover(startIdx), 420);
+          } else if (Number.isFinite(pParam) && pParam >= 1 && !params.has('cover')) {
+            pageIndex = startIdx;
+            renderCurrentSpread(false);
+          } else {
+            showCoverView(false);
+          }
+        } catch (err) {
+          $('stage-wrap').innerHTML = `
+            <div style="background:#fff5f2;padding:24px;border-radius:18px;border:2px solid #e5a395;">
+              <strong>絵本を開けませんでした。</strong><br>
+              ${esc(err.message)}<br>
+              <a href="shelf.html" class="btn-back" style="margin-top:12px;text-decoration:none;">📚 本棚にもどる</a>
+            </div>`;
+          $('bottom-nav').style.display = 'none';
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

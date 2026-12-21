@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>世界の言葉でよめる えほんの本棚</title>
+  <style>
+    :root {
+      --room-top: #f7eedc;
+      --room-mid: #ecdcc0;
+      --room-bottom: #dcc5a1;
+      --ink: #2f2015;
+      --muted: #6e5744;
+      --wood-dark: #2c170b;
+      --wood-outer: #543019;
+      --wood-outer-light: #6e4123;
+      --wood-back-top: #26140a;
+      --wood-back-mid: #3a2112;
+      --wood-back-bot: #29160b;
+      --wood-plank-top: #8f572e;
+      --wood-plank-face: #5e361b;
+      --wood-plank-edge: #3a1f0d;
+      --gold-1: #fff0bd;
+      --gold-2: #e3bc66;
+      --gold-3: #b98932;
+      --gold-4: #7b5618;
+      --cream: #fcf6e8;
+      --paper-edge-light: #f6ead2;
+      --paper-edge-dark: #d9c49d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 246, 214, 0.92) 0%, transparent 72%),
+        radial-gradient(circle at 18% 24%, rgba(255, 232, 185, 0.52), transparent 46%),
+        radial-gradient(circle at 86% 20%, rgba(255, 226, 175, 0.45), transparent 44%),
+        linear-gradient(180deg, var(--room-top) 0%, var(--room-mid) 58%, var(--room-bottom) 100%);
+      padding: max(14px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+    }
+
+    .ui-sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    }
+
+    .page-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .shelf-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 4px 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #8b3124, #591c14);
+      border: 2px solid var(--gold-2);
+      display: grid;
+      place-items: center;
+      box-shadow:
+        0 8px 18px rgba(45, 20, 8, 0.28),
+        inset 0 1px 2px rgba(255, 235, 190, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(21px, 3.6vw, 29px);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      color: #2c1a0e;
+      text-shadow: 0 1px 0 rgba(255, 250, 240, 0.8);
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-stat {
+      background: linear-gradient(180deg, rgba(255, 250, 238, 0.96), rgba(246, 233, 207, 0.94));
+      border: 1.5px solid #cba86c;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #5b3e22;
+      box-shadow: 0 3px 10px rgba(70, 40, 14, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    /* 読みかけバナー */
+    .resume-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #fffaf0, #f8ead0);
+      border: 2px solid #cfa863;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(65, 35, 10, 0.14);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .resume-banner.visible {
+      display: flex;
+    }
+
+    .resume-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .resume-info small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, filter 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #b84231, #8a281b);
+      color: #fff8eb;
+      font-size: 17px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border: 1.5px solid #e0ba72;
+      box-shadow: 0 5px 0 #5b180f, 0 10px 20px rgba(70, 20, 10, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: #fffaf0;
+      color: var(--ink);
+      border: 2px solid #cbb189;
+      font-size: 15px;
+      min-height: 46px;
+      padding: 10px 18px;
+      box-shadow: 0 3px 0 #cbb189;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #527d4e, #395c36);
+      color: #fffaf0;
+      font-size: 15px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid #d7be83;
+      box-shadow: 0 4px 0 #264024;
+    }
+
+    /* 木目の深い上質な3段本棚 */
+    .bookcase-wrap {
+      position: relative;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    /* 天板クラウンモールディング */
+    .bookcase-crown {
+      position: relative;
+      height: 18px;
+      margin: 0 6px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 4px, rgba(0, 0, 0, 0.06) 4px 11px),
+        linear-gradient(180deg, #7d4a26 0%, #5b3318 55%, #3d200d 100%);
+      border-radius: 10px 10px 2px 2px;
+      box-shadow:
+        0 6px 14px rgba(30, 14, 4, 0.45),
+        inset 0 2px 2px rgba(255, 218, 168, 0.28);
+      border-top: 1px solid rgba(255, 224, 178, 0.35);
+      z-index: 3;
+    }
+
+    .bookcase-crown::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 4px;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      opacity: 0.9;
+    }
+
+    .bookcase {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 225, 185, 0.024) 0px,
+          rgba(255, 225, 185, 0.024) 2px,
+          rgba(0, 0, 0, 0.06) 2px,
+          rgba(0, 0, 0, 0.06) 8px,
+          rgba(255, 210, 155, 0.015) 8px,
+          rgba(255, 210, 155, 0.015) 17px
+        ),
+        linear-gradient(90deg, #3c1f0e 0%, var(--wood-outer) 4%, var(--wood-outer-light) 16%, var(--wood-outer) 84%, #3c1f0e 100%);
+      border-radius: 8px 8px 14px 14px;
+      padding: 12px 18px 14px;
+      box-shadow:
+        0 26px 56px rgba(38, 18, 6, 0.42),
+        0 4px 10px rgba(38, 18, 6, 0.25),
+        inset 0 2px 3px rgba(255, 216, 168, 0.22),
+        inset 12px 0 18px rgba(0, 0, 0, 0.28),
+        inset -12px 0 18px rgba(0, 0, 0, 0.28);
+      border: 2px solid #351b0b;
+    }
+
+    /* 台座（脚部） */
+    .bookcase-base {
+      height: 14px;
+      margin: -2px 10px 0;
+      background: linear-gradient(180deg, #4b2913, #2b1609);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 12px 24px rgba(30, 14, 5, 0.42);
+      border-top: 1px solid rgba(255, 210, 160, 0.14);
+    }
+
+    .shelf-tiers {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* 1段分の棚 */
+    .shelf-tier {
+      position: relative;
+      background:
+        /* 上からのやわらかい図書室ライト */
+        radial-gradient(ellipse 80% 56% at 50% 0%, rgba(255, 224, 165, 0.19) 0%, transparent 74%),
+        /* 縦の深い木目 */
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.11) 0px,
+          rgba(0, 0, 0, 0.11) 2px,
+          rgba(255, 210, 165, 0.025) 2px,
+          rgba(255, 210, 165, 0.025) 9px,
+          rgba(0, 0, 0, 0.06) 9px,
+          rgba(0, 0, 0, 0.06) 23px
+        ),
+        linear-gradient(180deg, var(--wood-back-top) 0%, var(--wood-back-mid) 52%, var(--wood-back-bot) 100%);
+      border-radius: 8px;
+      padding: 12px 16px 0;
+      box-shadow:
+        inset 0 16px 24px rgba(0, 0, 0, 0.62),
+        inset 14px 0 22px rgba(0, 0, 0, 0.42),
+        inset -14px 0 22px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    /* 棚上部の柔らかいスポット光 */
+    .shelf-tier::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 5px;
+      background: radial-gradient(ellipse at center, rgba(255, 232, 178, 0.7), transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .shelf-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 18px;
+      min-height: 158px;
+      padding: 4px 8px 0;
+      perspective: 1400px;
+    }
+
+    /* 棚板（手前の厚み・木目） */
+    .shelf-plank {
+      position: relative;
+      z-index: 4;
+      margin: -2px -16px 0;
+      height: 20px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 220, 175, 0.04) 0px,
+          rgba(255, 220, 175, 0.04) 12px,
+          rgba(0, 0, 0, 0.07) 12px,
+          rgba(0, 0, 0, 0.07) 26px
+        ),
+        linear-gradient(
+          180deg,
+          var(--wood-plank-top) 0%,
+          #754422 34%,
+          var(--wood-plank-face) 42%,
+          var(--wood-plank-edge) 100%
+        );
+      border-top: 1px solid rgba(255, 226, 180, 0.42);
+      box-shadow:
+        0 10px 18px rgba(15, 7, 2, 0.56),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 真鍮の棚番号プレート */
+    .shelf-brass-tag {
+      position: absolute;
+      right: 18px;
+      top: 3px;
+      padding: 1px 8px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      color: #412807;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* 空きスペースの小物（地球儀・砂時計・植物・ランプ・積み本） */
+    .shelf-decors {
+      margin-left: auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding-left: 12px;
+      padding-right: 4px;
+      flex-shrink: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .decor-item {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(-4px 6px 7px rgba(10, 4, 1, 0.65));
+    }
+
+    .decor-item svg {
+      display: block;
+    }
+
+    /* === 高級ハードカバー絵本スロット === */
+    .book-slot {
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      transform-style: preserve-3d;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+      transform-origin: center bottom;
+      flex-shrink: 0;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .book-slot:focus-visible {
+      outline: 3px solid #ffe08a;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .book-slot:not(.is-soon):hover {
+      transform: translateY(-10px) translateZ(18px);
+    }
+
+    .book-slot.is-pulled {
+      transform: translateY(-22px) scale(1.06) translateZ(48px) !important;
+      z-index: 20;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    .book-slot.is-wobble {
+      animation: gentleWobble 0.42s ease;
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-2.5deg); }
+      65% { transform: rotate(2.5deg); }
+    }
+
+    .book-3d {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      height: 152px;
+      filter: drop-shadow(-6px 5px 8px rgba(10, 4, 1, 0.65));
+    }
+
+    .book-slot.is-soon .book-3d {
+      height: 138px;
+      opacity: 0.88;
+      filter: drop-shadow(-4px 4px 6px rgba(10, 4, 1, 0.5));
+    }
+
+    /* 布張り・革風の質感（共通パターン） */
+    .cloth-texture {
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+    }
+
+    /* 背表紙（段バンド・金箔押し・頭布） */
+    .book-spine {
+      position: relative;
+      width: 54px;
+      border-radius: 6px 2px 2px 4px;
+      background-color: var(--spine-color, #94352a);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, rgba(255, 240, 210, 0.24) 0%, rgba(255, 255, 255, 0.06) 22%, rgba(0, 0, 0, 0.14) 82%, rgba(0, 0, 0, 0.36) 100%);
+      color: #f8dfa2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 9px;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 240, 200, 0.22),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    /* 頭布（ヘッドバンド）の装飾 */
+    .book-spine::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 6px;
+      right: 6px;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #e7c275 0 3px, #8b2e22 3px 6px);
+      opacity: 0.9;
+    }
+
+    .book-slot.is-soon .book-spine {
+      width: 44px;
+      padding: 8px 0;
+    }
+
+    /* 背表紙の段（レイズドバンド） */
+    .spine-band-pair {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .spine-band {
+      width: 100%;
+      height: 5px;
+      border-radius: 2px;
+      background:
+        linear-gradient(180deg, rgba(255, 238, 195, 0.36) 0%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.42) 100%),
+        var(--spine-color, #94352a);
+      border-top: 1px solid rgba(244, 212, 134, 0.72);
+      border-bottom: 1px solid rgba(244, 212, 134, 0.58);
+      box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 金箔押しの背表紙タイトル */
+    .spine-title {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      white-space: nowrap;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(28, 12, 4, 0.75));
+      overflow: hidden;
+    }
+
+    .book-slot.is-soon .spine-title {
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .spine-age {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f8e2ad;
+      background: rgba(18, 9, 4, 0.42);
+      border: 1px solid rgba(232, 196, 118, 0.55);
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    /* 少し見える表紙＋小口の厚み */
+    .book-cover-peek {
+      position: relative;
+      width: 84px;
+      margin-left: -1px;
+      border-radius: 0 7px 6px 0;
+      background-color: var(--spine-color, #94352a);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 3px);
+      transform-origin: left center;
+      transform: perspective(520px) rotateY(-28deg);
+      padding: 6px 7px 6px 8px;
+      border-top: 2px solid rgba(242, 206, 126, 0.55);
+      border-right: 2px solid rgba(242, 206, 126, 0.42);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+      /* 右側の紙の小口（ページの重なり）が見える厚み */
+      box-shadow:
+        inset 8px 0 12px rgba(0, 0, 0, 0.35),
+        4px 0 0 #efe2c6,
+        5px 0 0 #c9b28a,
+        8px 1px 0 #f5ead1,
+        9px 1px 0 #c1a87e;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    /* 金の飾り罫（表紙枠） */
+    .book-cover-peek::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(236, 200, 118, 0.72);
+      border-radius: 0 4px 4px 0;
+      pointer-events: none;
+    }
+
+    /* 角金具（右上・右下） */
+    .corner-brass {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .corner-brass.tr {
+      top: 0;
+      right: 0;
+      border-top: 3px solid var(--gold-2);
+      border-right: 3px solid var(--gold-2);
+      border-radius: 0 5px 0 0;
+      background: linear-gradient(225deg, rgba(255, 240, 189, 0.7) 0%, rgba(185, 137, 50, 0.45) 45%, transparent 55%);
+    }
+
+    .corner-brass.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 3px solid var(--gold-2);
+      border-right: 3px solid var(--gold-2);
+      border-radius: 0 0 5px 0;
+      background: linear-gradient(315deg, rgba(255, 240, 189, 0.7) 0%, rgba(185, 137, 50, 0.45) 45%, transparent 55%);
+    }
+
+    .book-slot.is-soon .book-cover-peek {
+      width: 34px;
+      padding: 6px 4px;
+      transform: perspective(440px) rotateY(-32deg);
+      justify-content: center;
+      align-items: center;
+      box-shadow:
+        inset 5px 0 8px rgba(0, 0, 0, 0.3),
+        3px 0 0 #e6d7b9,
+        5px 0 0 #bba37a;
+    }
+
+    .peek-art {
+      position: relative;
+      flex: 1;
+      border-radius: 4px;
+      background: #fff6e5;
+      border: 1.5px solid var(--gold-2);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .peek-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px;
+      text-align: center;
+      background: linear-gradient(155deg, #fffaf0 0%, #f3e4c8 100%);
+      color: #6b4e33;
+      font-weight: 800;
+    }
+
+    .peek-art .cover-placeholder {
+      font-size: 10px;
+      line-height: 1.3;
+    }
+
+    .big-cover-frame .cover-placeholder {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .peek-label {
+      background: linear-gradient(180deg, rgba(46, 20, 12, 0.85), rgba(30, 13, 8, 0.92));
+      border: 1px solid rgba(232, 196, 118, 0.75);
+      border-radius: 4px;
+      padding: 5px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      color: #fae19e;
+      letter-spacing: 0.04em;
+    }
+
+    .peek-label small {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(248, 226, 173, 0.8);
+      margin-top: 1px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .soon-tag {
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(248, 224, 166, 0.9);
+      letter-spacing: 0.14em;
+    }
+
+    /* しおりリボン（読みかけ・読了：上質なサテン風リボン） */
+    .bookmark-ribbon {
+      position: absolute;
+      top: -5px;
+      left: 11px;
+      z-index: 6;
+      background: linear-gradient(90deg, #8e1b2c 0%, #c42b40 48%, #881827 100%);
+      color: #fff3d1;
+      border-top: 1px solid rgba(255, 225, 165, 0.7);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 6px 8px;
+      border-radius: 2px 2px 0 0;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .bookmark-ribbon.is-done {
+      background: linear-gradient(90deg, #2d6235 0%, #44854d 48%, #28572f 100%);
+      color: #fff8de;
+    }
+
+    /* トースト */
+    .soon-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(44, 26, 14, 0.95);
+      color: #fae5b5;
+      border: 1px solid rgba(227, 188, 102, 0.65);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .soon-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* === 取り出して表紙を大きく見せるモーダル === */
+    .cover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 13, 6, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.26s ease;
+    }
+
+    .cover-backdrop.open {
+      display: flex;
+    }
+
+    .cover-backdrop.visible {
+      opacity: 1;
+    }
+
+    .cover-stage {
+      width: 100%;
+      max-width: 820px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.7), transparent 55%),
+        linear-gradient(155deg, #fcf7ea 0%, #f1e1c4 100%);
+      border-radius: 26px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow:
+        0 30px 70px rgba(15, 7, 2, 0.56),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      border: 2.5px solid #cba86c;
+      display: grid;
+      grid-template-columns: minmax(240px, 330px) 1fr;
+      gap: clamp(18px, 3vw, 30px);
+      align-items: center;
+      transform: scale(0.78) translateY(34px) rotateY(-16deg);
+      transition: transform 0.42s cubic-bezier(0.18, 1.12, 0.32, 1);
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .cover-backdrop.visible .cover-stage {
+      transform: scale(1) translateY(0) rotateY(0deg);
+    }
+
+    .cover-backdrop.opening-book .cover-stage {
+      transform: scale(1.06) rotateY(-14deg);
+      opacity: 0.35;
+      transition: transform 0.35s ease-in, opacity 0.35s ease-in;
+    }
+
+    /* 高級ハードカバー表紙（取り出しビュー） */
+    .big-cover-wrap {
+      position: relative;
+      padding-bottom: 18px;
+    }
+
+    .big-cover {
+      position: relative;
+      border-radius: 7px 14px 14px 7px;
+      background-color: var(--cover-color, #94352a);
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.032) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(255, 240, 200, 0.14) 5%, transparent 12%, transparent 94%, rgba(0, 0, 0, 0.22) 100%);
+      padding: 16px 16px 16px 24px;
+      /* 紙の小口（ページの重なりが見える厚み） */
+      box-shadow:
+        -10px 16px 28px rgba(25, 11, 4, 0.44),
+        4px 4px 0 #f6ecd7,
+        5px 5px 0 #cbb48a,
+        8px 8px 0 #efe2c6,
+        9px 9px 0 #bfa57a,
+        12px 12px 0 #e6d6b5,
+        13px 13px 0 #8a6d45;
+      aspect-ratio: 4 / 4.35;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 製本の溝（背表紙の折れ線＋バンドの影） */
+    .big-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 14px;
+      width: 4px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 236, 196, 0.25) 60%, rgba(0, 0, 0, 0.18));
+      z-index: 3;
+    }
+
+    /* 金の飾り罫（二重線フレーム） */
+    .big-cover-gold-border {
+      position: absolute;
+      inset: 8px 8px 8px 18px;
+      border: 1.5px solid rgba(232, 196, 118, 0.82);
+      border-radius: 4px 9px 9px 4px;
+      box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(232, 196, 118, 0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 4隅の真鍮角金具 */
+    .big-corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .big-corner.tl {
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%);
+      border-radius: 7px 0 0 0;
+    }
+    .big-corner.tr {
+      top: 0;
+      right: 0;
+      background: linear-gradient(225deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%);
+      border-radius: 0 14px 0 0;
+    }
+    .big-corner.bl {
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(45deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%);
+      border-radius: 0 0 0 7px;
+    }
+    .big-corner.br {
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(315deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 62%, transparent 64%);
+      border-radius: 0 0 14px 0;
+    }
+
+    /* 角金具の小さな留め鋲 */
+    .big-corner::after {
+      content: "";
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #614011;
+      box-shadow: 0 1px 0 rgba(255, 245, 205, 0.8);
+    }
+    .big-corner.tl::after { top: 5px; left: 5px; }
+    .big-corner.tr::after { top: 5px; right: 5px; }
+    .big-corner.bl::after { bottom: 5px; left: 5px; }
+    .big-corner.br::after { bottom: 5px; right: 5px; }
+
+    /* 表紙下から垂れるしおりリボン */
+    .big-cover-ribbon {
+      position: absolute;
+      left: 44px;
+      bottom: -8px;
+      width: 18px;
+      height: 36px;
+      background: linear-gradient(90deg, #871828 0%, #c83349 48%, #7d1423 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      box-shadow: 2px 5px 8px rgba(20, 8, 4, 0.42);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .big-cover-frame {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fffaf2;
+      border: 2.5px solid var(--gold-2);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(120, 80, 20, 0.4);
+    }
+
+    .big-cover-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .big-cover-titleplate {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      background: linear-gradient(180deg, rgba(44, 18, 10, 0.88), rgba(26, 11, 6, 0.94));
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      border: 1.5px solid var(--gold-2);
+      box-shadow: inset 0 1px 0 rgba(255, 236, 188, 0.25), 0 3px 8px rgba(0, 0, 0, 0.32);
+    }
+
+    .big-cover-titleplate .en-name {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 55%, var(--gold-3) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.75));
+      line-height: 1.2;
+    }
+
+    .big-cover-titleplate .ja-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f4dfae;
+      margin-top: 2px;
+      letter-spacing: 0.08em;
+    }
+
+    .cover-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      background: #fffdf7;
+      border: 1.5px solid #d7be93;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #61442a;
+    }
+
+    .meta-chip.badge {
+      background: #fbe8e2;
+      border-color: #d99583;
+      color: #8f2d1b;
+    }
+
+    .cover-details h2 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+
+    .cover-desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #544132;
+    }
+
+    .progress-box {
+      background: #fff6e4;
+      border: 1.5px solid #dbb673;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6b461a;
+      display: none;
+    }
+
+    .progress-box.visible {
+      display: block;
+    }
+
+    .cover-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .cover-sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cover-sub-actions .btn {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .shelf-footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .error-box {
+      background: #fff5f2;
+      border: 2px solid #e5a395;
+      border-radius: 16px;
+      padding: 18px;
+      color: #7c2d1d;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* スマホ・縦長画面でも3段すべて見やすいように各段横スクロール対応 */
+    @media (max-width: 720px) {
+      .cover-stage {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+      }
+
+      .big-cover-wrap {
+        max-width: 245px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .bookcase {
+        padding: 12px 10px 16px;
+      }
+
+      .shelf-tiers {
+        gap: 12px;
+      }
+
+      .shelf-tier {
+        padding: 14px 10px 0;
+      }
+
+      .shelf-row {
+        gap: 14px;
+        min-height: 174px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 6px 0;
+        scrollbar-width: thin;
+      }
+
+      .shelf-row::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      .shelf-row::-webkit-scrollbar-thumb {
+        background: rgba(230, 194, 120, 0.42);
+        border-radius: 999px;
+      }
+
+      .shelf-plank {
+        margin: -2px -10px 0;
+        height: 22px;
+      }
+
+      .book-slot {
+        scroll-snap-align: start;
+      }
+
+      .book-3d {
+        height: 164px;
+      }
+
+      .book-slot.is-soon .book-3d {
+        height: 150px;
+      }
+
+      .book-spine {
+        width: 44px;
+      }
+
+      .book-slot.is-soon .book-spine {
+        width: 38px;
+      }
+
+      .spine-title {
+        font-size: 12px;
+        max-height: 108px;
+      }
+
+      .book-cover-peek {
+        width: 80px;
+        padding: 5px 6px;
+      }
+
+      .peek-label {
+        font-size: 10px;
+        padding: 4px;
+      }
+
+      .shelf-decors {
+        gap: 10px;
+      }
+
+      .decor-item svg {
+        transform: scale(0.84);
+        transform-origin: bottom center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="shelf-header">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M6 8C6 6.3 7.3 5 9 5H27C28.7 5 30 6.3 30 8V28C30 29.7 28.7 31 27 31H9C7.3 31 6 29.7 6 28V8Z" fill="#7c2519" stroke="#f0cc7a" stroke-width="1.8"/>
+            <path d="M10.5 5V31" stroke="#f0cc7a" stroke-width="1.4"/>
+            <rect x="14" y="10" width="12" height="10" rx="2" fill="#fcf3dc" stroke="#e4bc66" stroke-width="1.2"/>
+            <path d="M15 24.5H25" stroke="#f5d586" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="shelf-title">世界の言葉でよめる えほんの本棚</h1>
+          <p id="shelf-subtitle">すきな おはなしと ことばを えらんでね</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="pill-stat" id="book-count">📖 よみこみ中…</span>
+      </div>
+    </header>
+
+    <div class="resume-banner" id="resume-banner">
+      <div class="resume-info">
+        <span style="font-size:24px" aria-hidden="true">🔖</span>
+        <div>
+          <span id="resume-title">よみかけの本があります</span>
+          <small id="resume-detail"></small>
+        </div>
+      </div>
+      <button class="btn btn-green" id="resume-btn" type="button">つづきから よむ ▶</button>
+    </div>
+
+    <div class="bookcase-wrap">
+      <div class="bookcase-crown" aria-hidden="true"></div>
+      <main class="bookcase" aria-label="3段のえほんの本棚">
+        <div class="shelf-tiers" id="shelf-tiers"></div>
+      </main>
+      <div class="bookcase-base" aria-hidden="true"></div>
+    </div>
+
+    <p class="shelf-footer-note">
+      本をタップすると、棚から取り出して装丁や表紙を見ることができます。14か国の言葉と声で楽しめます。
+    </p>
+  </div>
+
+  <!-- 棚から取り出した本の表紙モーダル -->
+  <div class="cover-backdrop" id="cover-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="cover-stage" id="cover-stage">
+      <div class="big-cover-wrap">
+        <div class="big-cover-ribbon" id="big-cover-ribbon" aria-hidden="true"></div>
+        <div class="big-cover" id="big-cover">
+          <div class="big-cover-gold-border" aria-hidden="true"></div>
+          <span class="big-corner tl" aria-hidden="true"></span>
+          <span class="big-corner tr" aria-hidden="true"></span>
+          <span class="big-corner bl" aria-hidden="true"></span>
+          <span class="big-corner br" aria-hidden="true"></span>
+          <div class="big-cover-frame">
+            <img id="modal-cover-img" src="" alt="">
+          </div>
+          <div class="big-cover-titleplate">
+            <div class="en-name" id="modal-cover-en"></div>
+            <div class="ja-name" id="modal-cover-ja"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-details">
+        <div class="meta-chips" id="modal-chips"></div>
+        <h2 id="modal-title"></h2>
+        <p class="cover-desc" id="modal-desc"></p>
+        <div class="progress-box" id="modal-progress"></div>
+
+        <div class="cover-actions">
+          <button class="btn btn-primary" id="btn-read-primary" type="button">📖 本をひらいて よむ</button>
+          <div class="cover-sub-actions">
+            <button class="btn btn-secondary" id="btn-read-start" type="button" style="display:none">さいしょから よむ</button>
+            <button class="btn btn-secondary" id="btn-put-back" type="button">↩ 棚にもどす</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="soon-toast" id="soon-toast" role="status" aria-live="polite"></div>
+
+  <script src="ehon-common.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const { loadLibrary, getAllProgress, getBookProgress, esc } = window.EhonLib;
+
+      let libraryData = null;
+      let activeSlotEl = null;
+      let toastTimer = 0;
+
+      // 図書室の小物SVG（地球儀・砂時計・植物・ブックランプ・積み本）
+      const DECOR_SVGS = {
+        globe: `
+          <div class="decor-item" title="地球儀">
+            <svg width="78" height="98" viewBox="0 0 78 98" fill="none">
+              <ellipse cx="39" cy="91" rx="22" ry="4" fill="rgba(0,0,0,0.4)"/>
+              <path d="M24 89H54L50 82H28L24 89Z" fill="url(#brassG)" stroke="#5c3d11" stroke-width="1"/>
+              <rect x="36" y="70" width="6" height="13" fill="url(#brassG)"/>
+              <path d="M39 10A29 29 0 1 1 39 68" stroke="url(#brassG)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="39" cy="39" r="23" fill="url(#seaG)" stroke="#b38838" stroke-width="1.2"/>
+              <path d="M24 30C28 24 36 24 39 29C42 34 35 38 38 43C40 47 34 52 28 49C23 47 21 35 24 30Z" fill="#779b66" opacity="0.88"/>
+              <path d="M44 26C50 25 56 30 55 37C54 43 49 48 45 45C42 42 41 28 44 26Z" fill="#82a66e" opacity="0.88"/>
+              <ellipse cx="39" cy="39" rx="23" ry="8" stroke="rgba(255,238,195,0.45)" stroke-width="0.9"/>
+              <ellipse cx="39" cy="39" rx="10" ry="23" stroke="rgba(255,238,195,0.45)" stroke-width="0.9"/>
+              <circle cx="31" cy="29" r="5" fill="rgba(255,255,255,0.22)"/>
+              <defs>
+                <linearGradient id="brassG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fff0bc"/>
+                  <stop offset="55%" stop-color="#d6a74e"/>
+                  <stop offset="100%" stop-color="#7c5416"/>
+                </linearGradient>
+                <radialGradient id="seaG" cx="35%" cy="32%" r="70%">
+                  <stop offset="0%" stop-color="#98c4d1"/>
+                  <stop offset="65%" stop-color="#4e8094"/>
+                  <stop offset="100%" stop-color="#2c5163"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>`,
+        hourglass: `
+          <div class="decor-item" title="砂時計">
+            <svg width="56" height="92" viewBox="0 0 56 92" fill="none">
+              <ellipse cx="28" cy="87" rx="18" ry="3.5" fill="rgba(0,0,0,0.4)"/>
+              <rect x="10" y="79" width="36" height="7" rx="2" fill="#61371a" stroke="#d8ae5e" stroke-width="1"/>
+              <rect x="10" y="8" width="36" height="7" rx="2" fill="#61371a" stroke="#d8ae5e" stroke-width="1"/>
+              <rect x="14" y="15" width="3" height="64" fill="url(#brassH)"/>
+              <rect x="39" y="15" width="3" height="64" fill="url(#brassH)"/>
+              <path d="M19 16H37C37 32 30 42 28 47C30 52 37 62 37 78H19C19 62 26 52 28 47C26 42 19 32 19 16Z" fill="rgba(255,250,238,0.22)" stroke="rgba(255,244,216,0.75)" stroke-width="1.3"/>
+              <path d="M22 33H34C32 39 29 43 28 45C27 43 24 39 22 33Z" fill="#ebc673"/>
+              <line x1="28" y1="47" x2="28" y2="73" stroke="#efd086" stroke-width="1.2" stroke-dasharray="2 2"/>
+              <path d="M20 78C21 71 25 67 28 67C31 67 35 71 36 78H20Z" fill="#e4bc66"/>
+              <defs>
+                <linearGradient id="brassH" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f9e3a4"/>
+                  <stop offset="50%" stop-color="#c9973e"/>
+                  <stop offset="100%" stop-color="#785116"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>`,
+        plant: `
+          <div class="decor-item" title="観葉植物">
+            <svg width="72" height="94" viewBox="0 0 72 94" fill="none">
+              <ellipse cx="36" cy="89" rx="18" ry="3.5" fill="rgba(0,0,0,0.4)"/>
+              <path d="M22 61H50L46 86H26L22 61Z" fill="url(#potG)" stroke="#5f2e18" stroke-width="1.2"/>
+              <rect x="20" y="57" width="32" height="6" rx="2.5" fill="#b46039" stroke="#6d351c" stroke-width="1"/>
+              <path d="M36 57C34 42 26 30 16 26C25 22 35 32 37 56Z" fill="#4f7c46"/>
+              <path d="M36 57C37 38 35 22 36 11C42 20 43 38 38 57Z" fill="#639656"/>
+              <path d="M37 57C41 42 50 30 59 27C51 22 41 31 37 57Z" fill="#426c3a"/>
+              <path d="M34 57C28 47 21 43 13 44C20 38 29 41 35 57Z" fill="#6ea360"/>
+              <path d="M38 57C44 47 52 44 60 45C54 38 45 41 38 57Z" fill="#59894f"/>
+              <defs>
+                <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c46b42"/>
+                  <stop offset="55%" stop-color="#9e4d29"/>
+                  <stop offset="100%" stop-color="#743418"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>`,
+        stackedBooks: `
+          <div class="decor-item" title="積まれた洋書">
+            <svg width="92" height="58" viewBox="0 0 92 58" fill="none">
+              <ellipse cx="46" cy="54" rx="40" ry="3.5" fill="rgba(0,0,0,0.42)"/>
+              <rect x="8" y="36" width="76" height="16" rx="3" fill="#2d5260" stroke="#dfb96d" stroke-width="1"/>
+              <rect x="12" y="39" width="68" height="10" rx="2" fill="#f2e4c7"/>
+              <line x1="16" y1="42" x2="76" y2="42" stroke="#d5be95" stroke-width="0.9"/>
+              <line x1="16" y1="46" x2="76" y2="46" stroke="#d5be95" stroke-width="0.9"/>
+              <rect x="13" y="21" width="66" height="15" rx="3" fill="#7c2b21" stroke="#e4be70" stroke-width="1"/>
+              <rect x="26" y="24" width="40" height="8" rx="1.5" fill="#4a160f" stroke="#e4be70" stroke-width="0.8"/>
+              <circle cx="46" cy="14" r="7" fill="#e0ba68" stroke="#6f4c12" stroke-width="1"/>
+              <circle cx="46" cy="14" r="4" fill="#a23226"/>
+            </svg>
+          </div>`,
+        lamp: `
+          <div class="decor-item" title="図書室ランプ">
+            <svg width="68" height="96" viewBox="0 0 68 96" fill="none">
+              <ellipse cx="34" cy="91" rx="18" ry="3.5" fill="rgba(0,0,0,0.4)"/>
+              <ellipse cx="34" cy="87" rx="15" ry="4" fill="url(#brassL)" stroke="#624112" stroke-width="1"/>
+              <rect x="31.5" y="42" width="5" height="44" fill="url(#brassL)"/>
+              <path d="M12 42L21 20H47L56 42H12Z" fill="url(#shadeL)" stroke="#d9b25d" stroke-width="1.4"/>
+              <ellipse cx="34" cy="43" rx="18" ry="4" fill="rgba(255,232,165,0.48)"/>
+              <defs>
+                <linearGradient id="brassL" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fff0bc"/>
+                  <stop offset="50%" stop-color="#c9973e"/>
+                  <stop offset="100%" stop-color="#764e15"/>
+                </linearGradient>
+                <linearGradient id="shadeL" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2e6b4a"/>
+                  <stop offset="100%" stop-color="#19422c"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>`
+      };
+
+      const TIER_DECOR_SETS = [
+        ['globe', 'plant'],
+        ['hourglass', 'stackedBooks'],
+        ['lamp', 'plant']
+      ];
+
+      function showToast(msg) {
+        const el = $('soon-toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function computeMaxPerShelf() {
+        const w = window.innerWidth;
+        if (w < 720) return 4;
+        if (w < 920) return 4;
+        return 5;
+      }
+
+      /**
+       * library.json の本を最低3段の本棚へ自動配分する
+       * shelf 指定がある本はその段へ、未指定の本は空いている段へバランスよく詰める
+       */
+      function distributeBooksToTiers(books, maxPerShelf) {
+        const minTiers = 3;
+        const explicitMax = books.reduce((m, b) => Math.max(m, b.shelf || 0), 0);
+        const neededByCapacity = Math.ceil(books.length / maxPerShelf);
+        const tierCount = Math.max(minTiers, explicitMax, neededByCapacity);
+        const tiers = Array.from({ length: tierCount }, () => []);
+
+        const unplaced = [];
+        books.forEach((b) => {
+          if (b.shelf && b.shelf >= 1 && b.shelf <= tierCount) {
+            tiers[b.shelf - 1].push(b);
+          } else {
+            unplaced.push(b);
+          }
+        });
+
+        // 未指定の本を各段に均等に配分し、どの段にも本が並んで見栄え良くする
+        let remaining = unplaced.length;
+        for (let t = 0; t < tierCount && remaining > 0; t++) {
+          const tiersLeft = tierCount - t;
+          const freeSlots = Math.max(0, maxPerShelf - tiers[t].length);
+          const ideal = Math.ceil(remaining / tiersLeft);
+          const take = Math.min(freeSlots, ideal);
+          for (let k = 0; k < take && unplaced.length; k++) {
+            tiers[t].push(unplaced.shift());
+            remaining--;
+          }
+        }
+        // 万一はみ出た分は新しい段へ
+        while (unplaced.length) {
+          tiers.push(unplaced.splice(0, maxPerShelf));
+        }
+        return tiers;
+      }
+
+      function renderBookSlot(book, progressMap) {
+        const prog = progressMap[book.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'book-slot' + (book.comingSoon ? ' is-soon' : '');
+        btn.dataset.bookId = book.id;
+        btn.style.setProperty('--spine-color', book.spineColor);
+        btn.style.setProperty('--spine-accent', book.spineAccent);
+
+        let aria = `${book.titleJa || book.title}`;
+        if (book.comingSoon) aria += '（もうすぐ登場）';
+        else if (prog && prog.finished) aria += '（よみおわり）';
+        else if (prog && prog.page > 0) aria += `（${prog.page + 1}ページまで）`;
+        btn.setAttribute('aria-label', aria);
+
+        let ribbonHtml = '';
+        if (!book.comingSoon && prog) {
+          if (prog.finished) {
+            ribbonHtml = '<span class="bookmark-ribbon is-done">よんだよ★</span>';
+          } else if (prog.page > 0) {
+            const total = prog.total || book.pages || '?';
+            ribbonHtml = `<span class="bookmark-ribbon">${prog.page + 1}/${total}</span>`;
+          }
+        }
+
+        const peekHtml = book.comingSoon
+          ? `<div class="book-cover-peek"><span class="soon-tag">もうすぐ</span></div>`
+          : `<div class="book-cover-peek">
+               <span class="corner-brass tr" aria-hidden="true"></span>
+               <span class="corner-brass br" aria-hidden="true"></span>
+               <div class="peek-art">
+                 <img src="${esc(book.cover)}" alt="" loading="lazy">
+               </div>
+               <div class="peek-label">
+                 ${esc(book.title)}
+                 <small>${esc(book.pages ? book.pages + 'ページ' : '')}</small>
+               </div>
+             </div>`;
+
+        btn.innerHTML = `
+          ${ribbonHtml}
+          <div class="book-3d">
+            <div class="book-spine">
+              <div class="spine-band-pair" aria-hidden="true">
+                <span class="spine-band"></span>
+                <span class="spine-band"></span>
+              </div>
+              <span class="spine-title">${esc(book.titleJa || book.title)}</span>
+              <div class="spine-band-pair" aria-hidden="true">
+                <span class="spine-band"></span>
+              </div>
+              <span class="spine-age">${esc(book.comingSoon ? '準備中' : book.age)}</span>
+            </div>
+            ${peekHtml}
+          </div>
+        `;
+
+        btn.addEventListener('click', () => handleBookClick(book, btn));
+        const peekImg = btn.querySelector('.peek-art img');
+        if (peekImg) {
+          peekImg.addEventListener('error', () => {
+            peekImg.parentElement.innerHTML = `<div class="cover-placeholder">🎨<span>絵は準備中</span></div>`;
+          });
+        }
+        return btn;
+      }
+
+      function renderShelf() {
+        if (!libraryData) return;
+        const tiersEl = $('shelf-tiers');
+        tiersEl.innerHTML = '';
+        const progressMap = getAllProgress();
+        const maxPerShelf = computeMaxPerShelf();
+        const tiers = distributeBooksToTiers(libraryData.books, maxPerShelf);
+
+        tiers.forEach((slice, tierIdx) => {
+          const tier = document.createElement('section');
+          tier.className = 'shelf-tier';
+          tier.setAttribute('aria-label', `${tierIdx + 1}だんめの棚`);
+
+          const row = document.createElement('div');
+          row.className = 'shelf-row';
+
+          slice.forEach((b) => row.appendChild(renderBookSlot(b, progressMap)));
+
+          // 空いているスペースに図書室の小物（地球儀・砂時計・植物など）を置く
+          const decorKeys = TIER_DECOR_SETS[tierIdx % TIER_DECOR_SETS.length];
+          const freeSpace = maxPerShelf - slice.length;
+          const visibleDecors = freeSpace >= 2 ? decorKeys : decorKeys.slice(0, 1);
+
+          if (visibleDecors.length) {
+            const decorsEl = document.createElement('div');
+            decorsEl.className = 'shelf-decors';
+            decorsEl.setAttribute('aria-hidden', 'true');
+            decorsEl.innerHTML = visibleDecors.map((k) => DECOR_SVGS[k] || '').join('');
+            row.appendChild(decorsEl);
+          }
+
+          const plank = document.createElement('div');
+          plank.className = 'shelf-plank';
+          plank.innerHTML = `<span class="shelf-brass-tag">${tierIdx + 1}F</span>`;
+
+          tier.appendChild(row);
+          tier.appendChild(plank);
+          tiersEl.appendChild(tier);
+        });
+
+        updateHeaderAndResume(libraryData.books, progressMap);
+      }
+
+      function updateHeaderAndResume(books, progressMap) {
+        const readyBooks = books.filter((b) => !b.comingSoon);
+        const soonCount = books.length - readyBooks.length;
+        $('book-count').textContent = soonCount > 0
+          ? `📖 よめる本 ${readyBooks.length}さつ（＋もうすぐ ${soonCount}さつ）`
+          : `📖 よめる本 ${readyBooks.length}さつ`;
+
+        let latestBook = null;
+        let latestTime = 0;
+        for (const b of readyBooks) {
+          const p = progressMap[b.id];
+          if (p && !p.finished && p.page > 0 && (p.updatedAt || 1) >= latestTime) {
+            latestTime = p.updatedAt || 1;
+            latestBook = { book: b, prog: p };
+          }
+        }
+
+        const banner = $('resume-banner');
+        if (latestBook) {
+          const { book, prog } = latestBook;
+          const total = prog.total || book.pages || '';
+          $('resume-title').textContent = `『${book.titleJa || book.title}』の つづきが よめます`;
+          $('resume-detail').textContent = total
+            ? `前回の ${prog.page + 1} / ${total} ページからすぐ開けます`
+            : `前回の ${prog.page + 1} ページからすぐ開けます`;
+          $('resume-btn').onclick = () => {
+            window.location.href = `book.html?b=${encodeURIComponent(book.id)}&p=${prog.page + 1}&open=1`;
+          };
+          banner.classList.add('visible');
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      function handleBookClick(book, slotEl) {
+        if (book.comingSoon) {
+          slotEl.classList.remove('is-wobble');
+          void slotEl.offsetWidth;
+          slotEl.classList.add('is-wobble');
+          showToast(`『${book.titleJa || book.title}』は ただいまじゅんびちゅうです！`);
+          return;
+        }
+        openCoverModal(book, slotEl);
+      }
+
+      function openCoverModal(book, slotEl) {
+        activeSlotEl = slotEl;
+        if (activeSlotEl) activeSlotEl.classList.add('is-pulled');
+
+        const prog = getBookProgress(book.id);
+        const total = (prog && prog.total) || book.pages || 0;
+
+        $('big-cover').style.setProperty('--cover-color', book.spineColor);
+        $('big-cover').style.setProperty('--cover-accent', book.spineAccent);
+        $('big-cover-ribbon').style.background = book.ribbonColor
+          ? `linear-gradient(90deg, ${book.ribbonColor}, #d94a5c 48%, ${book.ribbonColor})`
+          : '';
+        const modalCoverImg = $('modal-cover-img');
+        const oldPh = modalCoverImg.parentElement.querySelector('.cover-placeholder');
+        if (oldPh) oldPh.remove();
+        modalCoverImg.style.display = '';
+        modalCoverImg.onerror = () => {
+          modalCoverImg.style.display = 'none';
+          if (!modalCoverImg.parentElement.querySelector('.cover-placeholder')) {
+            const ph = document.createElement('div');
+            ph.className = 'cover-placeholder';
+            ph.innerHTML = `<div style="font-size:32px">🎨</div><div>表紙の絵は準備中です</div>`;
+            modalCoverImg.parentElement.appendChild(ph);
+          }
+        };
+        modalCoverImg.src = book.cover;
+        modalCoverImg.alt = `${book.titleJa || book.title} の表紙`;
+        $('modal-cover-en').textContent = book.title;
+        $('modal-cover-ja').textContent = book.titleJa;
+        $('modal-title').textContent = `${book.title}（${book.titleJa}）`;
+        $('modal-desc').textContent = book.description || '絵と世界のことば・声のおはなしを楽しめます。';
+
+        const chips = [
+          `<span class="meta-chip badge">✨ ${esc(book.badge)}</span>`,
+          `<span class="meta-chip">👶 ${esc(book.age)}</span>`,
+          `<span class="meta-chip">🌍 ${libraryData.languages.length}か国の言葉</span>`
+        ];
+        if (total) chips.push(`<span class="meta-chip">📄 全${total}ページ</span>`);
+        $('modal-chips').innerHTML = chips.join('');
+
+        const progEl = $('modal-progress');
+        const primaryBtn = $('btn-read-primary');
+        const startBtn = $('btn-read-start');
+
+        if (prog && prog.finished) {
+          progEl.textContent = '🌟 この本は さいごまで よみました！';
+          progEl.classList.add('visible');
+          primaryBtn.textContent = '🌟 もういちど さいしょから よむ';
+          primaryBtn.onclick = () => goToBook(book.id, 1);
+          startBtn.style.display = 'none';
+        } else if (prog && prog.page > 0) {
+          const pNum = prog.page + 1;
+          progEl.textContent = total
+            ? `🔖 ${pNum} / ${total} ページまで よみかけです`
+            : `🔖 ${pNum} ページまで よみかけです`;
+          progEl.classList.add('visible');
+          primaryBtn.textContent = `🔖 つづきから よむ（${pNum}ページ）`;
+          primaryBtn.onclick = () => goToBook(book.id, pNum);
+          startBtn.style.display = '';
+          startBtn.onclick = () => goToBook(book.id, 1);
+        } else {
+          progEl.classList.remove('visible');
+          primaryBtn.textContent = '📖 本をひらいて よむ';
+          primaryBtn.onclick = () => goToBook(book.id, 1);
+          startBtn.style.display = 'none';
+        }
+
+        const backdrop = $('cover-backdrop');
+        backdrop.classList.remove('opening-book');
+        backdrop.classList.add('open');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => backdrop.classList.add('visible'));
+        });
+      }
+
+      function closeCoverModal() {
+        const backdrop = $('cover-backdrop');
+        backdrop.classList.remove('visible');
+        if (activeSlotEl) {
+          activeSlotEl.classList.remove('is-pulled');
+          activeSlotEl = null;
+        }
+        setTimeout(() => {
+          if (!backdrop.classList.contains('visible')) {
+            backdrop.classList.remove('open');
+          }
+        }, 260);
+      }
+
+      function goToBook(bookId, pageNum) {
+        const backdrop = $('cover-backdrop');
+        backdrop.classList.add('opening-book');
+        setTimeout(() => {
+          window.location.href = `book.html?b=${encodeURIComponent(bookId)}&p=${pageNum}&open=1`;
+        }, 240);
+      }
+
+      $('btn-put-back').addEventListener('click', closeCoverModal);
+      $('cover-backdrop').addEventListener('click', (e) => {
+        if (e.target === $('cover-backdrop')) closeCoverModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $('cover-backdrop').classList.contains('open')) {
+          closeCoverModal();
+        }
+      });
+
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderShelf, 140);
+      });
+
+      window.addEventListener('pageshow', () => {
+        if (libraryData) renderShelf();
+      });
+
+      async function init() {
+        try {
+          libraryData = await loadLibrary();
+          $('shelf-title').textContent = libraryData.title;
+          $('shelf-subtitle').textContent = libraryData.subtitle;
+          renderShelf();
+
+          const params = new URLSearchParams(window.location.search);
+          const previewId = params.get('preview');
+          if (previewId) {
+            const target = libraryData.books.find((b) => b.id === previewId && !b.comingSoon);
+            if (target) {
+              const slot = document.querySelector(`.book-slot[data-book-id="${previewId}"]`);
+              openCoverModal(target, slot);
+            }
+          }
+        } catch (err) {
+          $('shelf-tiers').innerHTML = `
+            <div class="error-box">
+              <strong>本棚を読み込めませんでした。</strong><br>
+              ${esc(err.message)}<br>
+              <small>ローカルサーバー（例：<code>python3 -m http.server</code>）で開いているか確認してください。</small>
+            </div>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

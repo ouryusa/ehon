@@ -1,0 +1,351 @@
+[
+  {
+    "page": 1,
+    "display": "むかしむかし、三びきのこぶたが、おかあさんといっしょに、あたたかいおうちにすんでいました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "むかしむかし、三びきのこぶたが、おかあさんといっしょに、あたたかいおうちにすんでいました。",
+        "rate": "-8%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "display": "ある日、おかあさんぶたは言いました。「あなたたちは、もう大きくなったわ。自分のおうちをたてておいで。こわいオオカミには気をつけてね！」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ある日、おかあさんぶたわ言いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "mother_warm",
+        "text": "あなたたちわ、もう大きくなったわ。自分のおうちをたてておいで。",
+        "rate": "-6%",
+        "pitch": "+4Hz",
+        "volume": "+2%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "mother_warning",
+        "text": "こわいオオカミにわ、気をつけてね！",
+        "rate": "-8%",
+        "pitch": "+2Hz",
+        "volume": "+5%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "display": "一ばんめのこぶたは、わらを持った人に会いました。「ぼくは、わらでおうちをたてよう」。すぐにかんたんにできました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "一ばんめのこぶたわ、わらを持った人に会いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "pig_cheerful",
+        "text": "ぼくわ、わらでおうちをたてよう！",
+        "rate": "+3%",
+        "pitch": "+10Hz",
+        "volume": "+6%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration",
+        "text": "すぐにかんたんにできました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "display": "二ばんめのこぶたは、木のえだを持った人に会いました。「ぼくは、木のえだでおうちをたてよう」。これもすぐにできました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "二ばんめのこぶたわ、木のえだを持った人に会いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "pig_cheerful",
+        "text": "ぼくわ、木のえだでおうちをたてよう！",
+        "rate": "+3%",
+        "pitch": "+8Hz",
+        "volume": "+6%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration",
+        "text": "これもすぐにできました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "display": "三ばんめのこぶたは、レンガを持った人に会いました。「ぼくは、レンガでおうちをたてよう」。三ばんめのこぶたは、一日じゅう、いっしょうけんめいはたらきました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "三ばんめのこぶたわ、レンガを持った人に会いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "pig_earnest",
+        "text": "ぼくわ、レンガでおうちをたてよう。",
+        "rate": "-2%",
+        "pitch": "+6Hz",
+        "volume": "+5%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration",
+        "text": "三ばんめのこぶたわ、一日じゅう、いっしょうけんめいはたらきました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "display": "そこへ、こわいオオカミが、わらのおうちにやってきました。「こぶたくん、こぶたくん、入れておくれ！」「いやだよ、ぜったいに入れないよ！」",
+    "segments": [
+      {
+        "role": "narration_tense",
+        "text": "そこへ、こわいオオカミが、わらのおうちにやってきました。",
+        "rate": "-6%",
+        "pitch": "-3Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "wolf",
+        "text": "こぶたくん、こぶたくん、入れておくれ！",
+        "rate": "-16%",
+        "pitch": "-15Hz",
+        "volume": "+8%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "pig_strong",
+        "text": "いやだよ、ぜったいに入れないよ！",
+        "rate": "+6%",
+        "pitch": "+15Hz",
+        "volume": "+15%",
+        "gain": 1.15,
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "display": "「それなら、ふうっとふいて、おうちをふきとばしてやる！」ビューッ！わらのおうちはとんでいきました。一ばんめのこぶたは、にいさんのおうちへにげました。",
+    "segments": [
+      {
+        "role": "wolf",
+        "text": "それなら、ふうっとふいて、おうちをふきとばしてやる！",
+        "rate": "-14%",
+        "pitch": "-15Hz",
+        "volume": "+10%",
+        "pause_after_ms": 250
+      },
+      {
+        "role": "sfx_wind",
+        "text": "びゅうーーっ！",
+        "rate": "-16%",
+        "pitch": "+6Hz",
+        "volume": "+18%",
+        "gain": 1.15,
+        "pause_after_ms": 300
+      },
+      {
+        "role": "narration",
+        "text": "わらのおうちわ、とんでいきました。一ばんめのこぶたわ、にいさんのおうちへにげました。",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "display": "オオカミは、木のえだのおうちにやってきました。ふうっとふいて、ふうっとふくと、ガラガラ！木のえだのおうちはたおれました。二ひきのこぶたは、レンガのおうちへにげました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "オオカミわ、木のえだのおうちにやってきました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "narration_buildup",
+        "text": "ふうっとふいて、ふうっとふくと、",
+        "rate": "-12%",
+        "pitch": "-6Hz",
+        "volume": "+0%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "sfx_crash",
+        "text": "ガラガラガラッ！",
+        "rate": "+14%",
+        "pitch": "-6Hz",
+        "volume": "+20%",
+        "gain": 1.18,
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration",
+        "text": "木のえだのおうちわ、たおれました。にひきのこぶたわ、レンガのおうちへにげました。",
+        "rate": "-4%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "display": "オオカミは、レンガのおうちにやってきました。ふうっとふいて、ふうっとふいて、なんどもふきました。でも、レンガのおうちはびくともしません！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "オオカミわ、レンガのおうちにやってきました。ふうっとふいて、ふうっとふいて、なんどもふきました。",
+        "rate": "-6%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration_triumph",
+        "text": "でも、レンガのおうちわ、びくともしません！",
+        "rate": "-2%",
+        "pitch": "+6Hz",
+        "volume": "+8%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "display": "「えんとつから入ってやる！」とオオカミは言いました。でも、三ばんめのこぶたは、だんろに、おゆの入った大きななべをかけていました。",
+    "segments": [
+      {
+        "role": "wolf",
+        "text": "えんとつから、はいってやる！",
+        "rate": "-15%",
+        "pitch": "-15Hz",
+        "volume": "+10%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "narration",
+        "text": "と、オオカミわ言いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration",
+        "text": "でも、三ばんめのこぶたわ、だんろに、おゆのはいった大きななべをかけていました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "display": "ジャボン！「あちち、あちち！」オオカミはえんとつからとびだして、とおくへにげていきました。そして、もう二どともどってきませんでした。",
+    "segments": [
+      {
+        "role": "sfx_splash",
+        "text": "ジャッボーン！",
+        "rate": "+4%",
+        "pitch": "-5Hz",
+        "volume": "+20%",
+        "gain": 1.18,
+        "pause_after_ms": 220
+      },
+      {
+        "role": "wolf_panic",
+        "text": "あちちっ、あちちちっ！",
+        "rate": "+22%",
+        "pitch": "+16Hz",
+        "volume": "+20%",
+        "gain": 1.35,
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration_fast",
+        "text": "オオカミわえんとつからとびだして、とおくへにげていきました。",
+        "rate": "+2%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration_calm",
+        "text": "そして、もうにどともどってきませんでした。",
+        "rate": "-8%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "display": "三びきのこぶたは、じょうぶなレンガのおうちで、なかよくしあわせにくらしました。いっしょうけんめいがんばると、みんなをまもれるのです！",
+    "segments": [
+      {
+        "role": "narration_warm",
+        "text": "三びきのこぶたわ、じょうぶなレンガのおうちで、なかよくしあわせにくらしました。",
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 320
+      },
+      {
+        "role": "narration_moral",
+        "text": "いっしょうけんめいがんばると、みんなをまもれるのです！",
+        "rate": "-8%",
+        "pitch": "+5Hz",
+        "volume": "+5%",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

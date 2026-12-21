@@ -1,0 +1,291 @@
+[
+  {
+    "page": 1,
+    "display": "むかしむかし、小さな村に、おじいさんとおばあさんが住んでいました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "むかしむかし、小さな村に、おじいさんとおばあさんが住んでいました。",
+        "rate": "-8%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "display": "ある日、おじいさんは山へしばかりに、おばあさんは川へせんたくに行きました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ある日、おじいさんわ山へしばかりに、おばあさんわ川へせんたくに行きました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "display": "すると、大きなももが川を流れてきました。どんぶらこ、どんぶらこ。「なんて大きなももでしょう！」とおばあさんは言いました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "すると、大きなももが川を流れてきました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "sfx_sing",
+        "text": "どんぶらこー、どんぶらこー。",
+        "rate": "-22%",
+        "pitch": "+4Hz",
+        "volume": "-2%",
+        "pause_after_ms": 320
+      },
+      {
+        "role": "grandma_surprised",
+        "text": "なんて大きなももでしょう！",
+        "rate": "+2%",
+        "pitch": "+12Hz",
+        "volume": "+12%",
+        "gain": 1.1,
+        "pause_after_ms": 200
+      },
+      {
+        "role": "narration",
+        "text": "と、おばあさんわ言いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "display": "おばあさんはももを家に持って帰りました。おじいさんがももを切ると、中から元気な男の赤ちゃんが出てきました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "おばあさんわももを家に持って帰りました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration_excited",
+        "text": "おじいさんがももを切ると、中から元気な男の赤ちゃんが出てきました！",
+        "rate": "-2%",
+        "pitch": "+6Hz",
+        "volume": "+6%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "display": "「この子を、ももから生まれた桃太郎と名づけましょう」と二人はよろこびました。桃太郎は大きく強く育ちました。",
+    "segments": [
+      {
+        "role": "happy_quote",
+        "text": "この子を、ももから生まれた桃太郎と名づけましょう。",
+        "rate": "-4%",
+        "pitch": "+6Hz",
+        "volume": "+4%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "narration",
+        "text": "と、ふたりわよろこびました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration",
+        "text": "桃太郎わ大きく強く育ちました。",
+        "rate": "-5%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "display": "ある日、桃太郎は言いました。「わるい鬼がみんなをこまらせています。ぼくが鬼ヶ島へ行って、とめてきます。」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ある日、桃太郎わ言いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 250
+      },
+      {
+        "role": "momotaro_determined",
+        "text": "わるい鬼がみんなをこまらせています。ぼくが鬼ヶ島へ行って、とめてきます！",
+        "rate": "-2%",
+        "pitch": "+5Hz",
+        "volume": "+8%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "display": "おばあさんは旅のために、きびだんごを作ってくれました。「気をつけてね、桃太郎」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "おばあさんわ旅のために、きびだんごを作ってくれました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 300
+      },
+      {
+        "role": "grandma_gentle",
+        "text": "気をつけてね、桃太郎。",
+        "rate": "-12%",
+        "pitch": "+3Hz",
+        "volume": "-2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "display": "とちゅうで、犬に会いました。「きびだんごを一つください。いっしょに行きます。」こうして犬が仲間になりました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "とちゅうで、犬に会いました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 240
+      },
+      {
+        "role": "dog_eager",
+        "text": "きびだんごを一つください。いっしょに行きます！",
+        "rate": "+3%",
+        "pitch": "+8Hz",
+        "volume": "+6%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "narration",
+        "text": "こうして犬が仲間になりました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "display": "次にさる、そしてきじに会いました。みんなきびだんごをもらって、仲間になりました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "次にさる、そしてきじに会いました。みんなきびだんごをもらって、仲間になりました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "display": "みんなで海をわたって鬼ヶ島へ。犬はかみつき、さるはひっかき、きじはつつきました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "みんなで海をわたって、鬼ヶ島へ！",
+        "rate": "-2%",
+        "pitch": "+4Hz",
+        "volume": "+4%",
+        "pause_after_ms": 260
+      },
+      {
+        "role": "action",
+        "text": "犬わかみつき、さるわひっかき、きじわつつきました！",
+        "rate": "+6%",
+        "pitch": "+8Hz",
+        "volume": "+10%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "display": "「ごめんなさい！もうわるいことはしません」と鬼たちはあやまり、宝物をすべて返しました。",
+    "segments": [
+      {
+        "role": "oni_apology",
+        "text": "ごめんなさいっ！",
+        "rate": "-8%",
+        "pitch": "-8Hz",
+        "volume": "+6%",
+        "pause_after_ms": 200
+      },
+      {
+        "role": "oni_apology",
+        "text": "もう、わるいことわしません！",
+        "rate": "-6%",
+        "pitch": "-6Hz",
+        "volume": "+4%",
+        "pause_after_ms": 220
+      },
+      {
+        "role": "narration",
+        "text": "と鬼たちわあやまり、宝物をすべて返しました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "display": "桃太郎と仲間たちは宝物を持って帰りました。村のみんなは、いつまでもしあわせにくらしました。おしまい。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "桃太郎と仲間たちわ宝物を持って帰りました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 280
+      },
+      {
+        "role": "narration_warm",
+        "text": "村のみんなわ、いつまでもしあわせにくらしました。",
+        "rate": "-8%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 380
+      },
+      {
+        "role": "ending",
+        "text": "おしまい。",
+        "rate": "-16%",
+        "pitch": "-2Hz",
+        "volume": "-3%",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]
