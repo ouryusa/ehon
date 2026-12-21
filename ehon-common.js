@@ -112,6 +112,7 @@ window.EhonLib = (() => {
       spineColor: raw.spineColor || '#8f342b',
       spineAccent: raw.spineAccent || '#e6c278',
       ribbonColor: raw.ribbonColor || '#a62639',
+      bgmTheme: raw.bgmTheme || '',
       description: raw.description || '',
       comingSoon: Boolean(raw.comingSoon),
       shelf: Number.isFinite(shelfNum) && shelfNum >= 1 ? Math.floor(shelfNum) : null,
@@ -226,6 +227,8 @@ window.EhonLib = (() => {
           voicesByLang: cleaned,
           speed: Number(saved.speed) || 1,
           autoPlay: Boolean(saved.autoPlay),
+          bgm: saved.bgm !== undefined ? Boolean(saved.bgm) : true,
+          se: saved.se !== undefined ? Boolean(saved.se) : true,
           voiceUpgradeV3: true
         };
         writeJsonStorage(SETTINGS_KEY, upgraded);
@@ -237,6 +240,8 @@ window.EhonLib = (() => {
         voicesByLang: saved.voicesByLang && typeof saved.voicesByLang === 'object' ? saved.voicesByLang : {},
         speed: Number(saved.speed) || 1,
         autoPlay: Boolean(saved.autoPlay),
+        bgm: saved.bgm !== undefined ? Boolean(saved.bgm) : true,
+        se: saved.se !== undefined ? Boolean(saved.se) : true,
         voiceUpgradeV3: true
       };
     }
@@ -253,6 +258,8 @@ window.EhonLib = (() => {
       voicesByLang: { en: `file:${legacyVoice}` },
       speed: Number(legacy.speed || localStorage.getItem('ehonS') || 1),
       autoPlay: Boolean(legacy.autoPlay),
+      bgm: true,
+      se: true,
       voiceUpgradeV3: true
     };
   }

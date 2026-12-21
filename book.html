@@ -105,6 +105,76 @@
       color: #2b190d;
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-bgm-quick {
+      background: linear-gradient(180deg, #fffdf7, #f4e6cc);
+      color: var(--muted);
+      border: 1.5px solid #cba86c;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 0 #bfa069, 0 4px 10px rgba(60, 32, 10, 0.1);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-bgm-quick:active {
+      transform: translateY(1px);
+    }
+
+    .btn-bgm-quick.is-on {
+      background: linear-gradient(180deg, #fff7e2, #f6deb0);
+      border-color: #c78b3a;
+      color: #6b2c12;
+      box-shadow: 0 3px 0 #b8843f, 0 4px 10px rgba(120, 62, 14, 0.14);
+    }
+
+    .btn-bgm-quick .bgm-icon {
+      display: inline-block;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .btn-bgm-quick.is-on.is-sounding .bgm-icon {
+      animation: bgmNoteSway 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bgmNoteSway {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(8deg) translateY(-1.5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-bgm-quick.is-on.is-sounding .bgm-icon {
+        animation: none;
+      }
+    }
+
+    .bgm-theme-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7d5b34;
+      background: rgba(235, 215, 178, 0.55);
+      border: 1px solid #d9be8e;
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
     .settings-toggle-btn {
       display: none;
       background: linear-gradient(180deg, #fffdf7, #f4e6cc);
@@ -1137,7 +1207,13 @@
         align-items: center;
         gap: 4px;
         flex-shrink: 0;
-        padding: 8px 11px;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .btn-bgm-quick {
+        padding: 8px 10px;
+        font-size: 12.5px;
       }
 
       .controls-bar {
@@ -1228,7 +1304,13 @@
         <button class="btn-back" id="btn-shelf" type="button">📚 本棚</button>
         <h1 class="book-heading" id="book-heading">えほん</h1>
       </div>
-      <button class="settings-toggle-btn" id="btn-settings-toggle" type="button" aria-expanded="false">⚙️ ことば・こえ</button>
+      <div class="topbar-right">
+        <button class="btn-bgm-quick is-on" id="btn-bgm-quick" type="button" aria-pressed="true" title="やさしいBGMのオン・オフ">
+          <span class="bgm-icon" aria-hidden="true">🎵</span>
+          <span class="bgm-label" id="bgm-quick-label">BGM ON</span>
+        </button>
+        <button class="settings-toggle-btn" id="btn-settings-toggle" type="button" aria-expanded="false">⚙️ ことば・こえ</button>
+      </div>
     </header>
 
     <div class="controls-bar" id="controls-bar">
@@ -1276,6 +1358,17 @@
           <span class="ctrl-label">自動よみ</span>
           <button class="chip" data-auto="1" type="button">ON</button>
           <button class="chip on" data-auto="0" type="button">OFF</button>
+        </div>
+        <div class="ctrl-grp" id="grp-bgm">
+          <span class="ctrl-label">🎵 BGM</span>
+          <button class="chip on" data-bgm="1" type="button">ON</button>
+          <button class="chip" data-bgm="0" type="button">OFF</button>
+          <span class="bgm-theme-pill" id="bgm-theme-pill">やさしいオルゴール</span>
+        </div>
+        <div class="ctrl-grp" id="grp-se">
+          <span class="ctrl-label">🔔 こうかおん</span>
+          <button class="chip on" data-se="1" type="button">ON</button>
+          <button class="chip" data-se="0" type="button">OFF</button>
         </div>
       </div>
 
@@ -1405,6 +1498,523 @@
       let currentVoiceOptions = [];
       const videoAvailability = new Map();
       const audio = new Audio();
+
+      /* === Web Audio API やさしい絵本 BGM & 効果音エンジン === */
+      function createSoundEngine() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let ctx = null;
+        let bgmBus = null;
+        let bgmFilter = null;
+        let bgmDuckGain = null;
+        let bgmMasterGain = null;
+        let seMasterGain = null;
+        let noiseBuffer = null;
+
+        let themeKey = 'fairytale';
+        let bgmEnabled = settings.bgm !== undefined ? Boolean(settings.bgm) : true;
+        let seEnabled = settings.se !== undefined ? Boolean(settings.se) : true;
+        let isDucking = false;
+        let isSchedulerRunning = false;
+        let isHiddenPaused = false;
+        let schedulerTimer = 0;
+        let nextNoteTime = 0;
+        let stepIndex = 0;
+
+        const BGM_BASE_GAIN = 0.16;
+        const BGM_DUCK_RATIO = 0.25;
+        const SE_BASE_GAIN = 0.36;
+
+        // ジャンル別の著作権フリー自作子守唄・物語ループ定義
+        const THEMES = {
+          japanese: {
+            label: '和風オルゴール',
+            bpm: 68,
+            stepsPerBeat: 1,
+            filterHz: 2300,
+            chimeNotes: [74, 78, 81, 83, 86, 90], // Dメジャー五音階キラキラ
+            // 3/4拍子 8小節（24拍）：ヨナ抜きDメジャー五音階（D, E, F#, A, B）
+            melody: [
+              74, null, 76,  78, null, 74,  71, null, 74,  69, null, null,
+              74, null, 78,  81, null, 78,  76, null, 74,  74, null, null
+            ],
+            arp: [
+              62, 69, 66,  59, 66, 62,  55, 62, 59,  57, 64, 61,
+              62, 69, 66,  55, 62, 66,  57, 64, 69,  62, 66, 69
+            ],
+            pads: [
+              [50, 57], null, null,  [47, 54], null, null,
+              [43, 50], null, null,  [45, 52], null, null,
+              [50, 57], null, null,  [43, 50], null, null,
+              [45, 52], null, null,  [50, 57], null, null
+            ]
+          },
+          adventure: {
+            label: 'アコースティック',
+            bpm: 76,
+            stepsPerBeat: 1,
+            filterHz: 2500,
+            chimeNotes: [67, 71, 74, 78, 79, 83], // Gメジャー希望のチャイム
+            // 4/4拍子 8小節（32拍）：あたたかいGメジャーフォーク調
+            melody: [
+              71, null, 74, null,  76, null, 74, 71,
+              72, null, 71, 69,    74, null, null, null,
+              79, null, 76, null,  74, null, 71, null,
+              72, null, 74, 71,    69, null, 67, null
+            ],
+            arp: [
+              55, 59, 62, 59,  52, 59, 64, 59,
+              48, 55, 60, 55,  50, 57, 62, 57,
+              55, 59, 62, 67,  59, 62, 66, 62,
+              48, 55, 60, 64,  50, 57, 62, 57
+            ],
+            pads: [
+              [43, 50], null, null, null,  [40, 47], null, null, null,
+              [48, 55], null, null, null,  [50, 57], null, null, null,
+              [43, 50], null, null, null,  [47, 54], null, null, null,
+              [48, 55], null, null, null,  [50, 57], null, null, null
+            ]
+          },
+          fairytale: {
+            label: 'やさしいオルゴール',
+            bpm: 72,
+            stepsPerBeat: 1,
+            filterHz: 2600,
+            chimeNotes: [65, 69, 72, 76, 77, 81], // Fメジャー童話キラキラ
+            // 3/4拍子 8小節（24拍）：Fメジャー子守唄ワルツ
+            melody: [
+              72, null, 74,  77, null, 72,  74, null, 70,  72, null, null,
+              76, null, 74,  72, null, 69,  70, null, 69,  67, null, null
+            ],
+            arp: [
+              53, 60, 57,  50, 57, 53,  46, 53, 50,  48, 55, 52,
+              57, 64, 60,  50, 57, 60,  55, 58, 62,  48, 55, 60
+            ],
+            pads: [
+              [41, 48], null, null,  [50, 57], null, null,
+              [46, 53], null, null,  [48, 55], null, null,
+              [45, 52], null, null,  [50, 57], null, null,
+              [43, 50], null, null,  [48, 55], null, null
+            ]
+          }
+        };
+
+        function midiToFreq(m) {
+          return 440 * Math.pow(2, (m - 69) / 12);
+        }
+
+        function detectTheme(bookObj) {
+          if (!bookObj) return 'fairytale';
+          if (bookObj.bgmTheme && THEMES[bookObj.bgmTheme]) return bookObj.bgmTheme;
+          const haystack = `${bookObj.id || ''} ${bookObj.title || ''} ${bookObj.titleJa || ''} ${bookObj.description || ''}`.toLowerCase();
+          if (/momotaro|urashima|kaguya|issun|kachi|tsuru|saru|昔話|ももたろう|うらしま|かぐや|いっすん|竜宮|鬼ヶ島/.test(haystack)) {
+            return 'japanese';
+          }
+          if (/columbus|voyage|adventure|explore|edison|wright|コロンブス|冒険|伝記|船|広い海|新しい島|発見/.test(haystack)) {
+            return 'adventure';
+          }
+          return 'fairytale';
+        }
+
+        function ensureContext() {
+          if (!AudioCtx) return null;
+          if (!ctx) {
+            try {
+              ctx = new AudioCtx();
+              bgmFilter = ctx.createBiquadFilter();
+              bgmFilter.type = 'lowpass';
+              bgmFilter.frequency.value = THEMES[themeKey].filterHz;
+              bgmFilter.Q.value = 0.7;
+
+              bgmDuckGain = ctx.createGain();
+              bgmDuckGain.gain.value = isDucking ? BGM_DUCK_RATIO : 1.0;
+
+              bgmMasterGain = ctx.createGain();
+              bgmMasterGain.gain.value = 0.0001;
+
+              seMasterGain = ctx.createGain();
+              seMasterGain.gain.value = SE_BASE_GAIN;
+
+              bgmBus = bgmFilter;
+              bgmFilter.connect(bgmDuckGain);
+              bgmDuckGain.connect(bgmMasterGain);
+              bgmMasterGain.connect(ctx.destination);
+              seMasterGain.connect(ctx.destination);
+
+              // 紙めくり用の短いホワイトノイズバッファを一度だけ生成
+              const len = Math.floor(ctx.sampleRate * 0.24);
+              noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+              const ch = noiseBuffer.getChannelData(0);
+              for (let i = 0; i < len; i++) {
+                ch[i] = Math.random() * 2 - 1;
+              }
+            } catch {
+              ctx = null;
+              return null;
+            }
+          }
+          return ctx;
+        }
+
+        function unlock() {
+          const c = ensureContext();
+          if (!c) return false;
+          try {
+            if (c.state === 'suspended') {
+              c.resume().then(() => {
+                if (bgmEnabled && !isHiddenPaused) startBgmLoop();
+                syncBgmSoundingUi();
+              }).catch(() => {});
+            }
+            // iOS Safari 向け無音1サンプル再生でアンロックを確実化
+            const silent = c.createBuffer(1, 1, c.sampleRate);
+            const src = c.createBufferSource();
+            src.buffer = silent;
+            src.connect(c.destination);
+            src.start(0);
+          } catch {
+            // 無視
+          }
+          if (bgmEnabled && !isHiddenPaused && c.state === 'running') {
+            startBgmLoop();
+          }
+          syncBgmSoundingUi();
+          return c.state === 'running';
+        }
+
+        function playPluckNote(time, midi, gainVal, durSec, overtoneGain = 0.1) {
+          if (!ctx || !bgmBus) return;
+          const freq = midiToFreq(midi);
+          const osc = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const env = ctx.createGain();
+          const env2 = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, time);
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, time);
+
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(gainVal, time + 0.016);
+          env.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+
+          env2.gain.setValueAtTime(0.0001, time);
+          env2.gain.linearRampToValueAtTime(gainVal * overtoneGain, time + 0.012);
+          env2.gain.exponentialRampToValueAtTime(0.0001, time + durSec * 0.55);
+
+          osc.connect(env);
+          osc2.connect(env2);
+          env.connect(bgmBus);
+          env2.connect(bgmBus);
+
+          osc.start(time);
+          osc2.start(time);
+          osc.stop(time + durSec + 0.05);
+          osc2.stop(time + durSec * 0.6 + 0.05);
+        }
+
+        function playHarpNote(time, midi, gainVal, durSec) {
+          if (!ctx || !bgmBus) return;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(midiToFreq(midi), time);
+
+          env.gain.setValueAtTime(0.0001, time);
+          env.gain.linearRampToValueAtTime(gainVal, time + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+
+          osc.connect(env);
+          env.connect(bgmBus);
+          osc.start(time);
+          osc.stop(time + durSec + 0.05);
+        }
+
+        function playPadChord(time, midiList, durSec) {
+          if (!ctx || !bgmBus || !midiList) return;
+          midiList.forEach((m, idx) => {
+            const osc = ctx.createOscillator();
+            const env = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(midiToFreq(m), time);
+            osc.detune.setValueAtTime(idx % 2 === 0 ? -2.5 : 2.5, time);
+
+            env.gain.setValueAtTime(0.0001, time);
+            env.gain.linearRampToValueAtTime(0.055, time + Math.min(0.6, durSec * 0.3));
+            env.gain.setValueAtTime(0.055, time + durSec * 0.65);
+            env.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+
+            osc.connect(env);
+            env.connect(bgmBus);
+            osc.start(time);
+            osc.stop(time + durSec + 0.08);
+          });
+        }
+
+        function scheduleStep(step, time) {
+          const theme = THEMES[themeKey] || THEMES.fairytale;
+          const beatSec = 60 / theme.bpm;
+          const mNote = theme.melody[step];
+          const aNote = theme.arp[step];
+          const pChord = theme.pads[step];
+
+          if (mNote !== null && mNote !== undefined) {
+            const overtone = themeKey === 'japanese' ? 0.14 : (themeKey === 'adventure' ? 0.08 : 0.11);
+            playPluckNote(time, mNote, 0.24, beatSec * 2.4, overtone);
+          }
+          if (aNote !== null && aNote !== undefined) {
+            const arpVol = themeKey === 'adventure' ? 0.11 : 0.09;
+            playHarpNote(time, aNote, arpVol, beatSec * 1.45);
+          }
+          if (pChord) {
+            const barBeats = theme.melody.length / 8;
+            playPadChord(time, pChord, beatSec * barBeats * 1.05);
+          }
+        }
+
+        function schedulerTick() {
+          if (!ctx || !isSchedulerRunning || ctx.state !== 'running') return;
+          const theme = THEMES[themeKey] || THEMES.fairytale;
+          const stepDur = (60 / theme.bpm) / (theme.stepsPerBeat || 1);
+          const lookAhead = 0.28;
+
+          if (nextNoteTime < ctx.currentTime - 0.5) {
+            nextNoteTime = ctx.currentTime + 0.06;
+          }
+          while (nextNoteTime < ctx.currentTime + lookAhead) {
+            scheduleStep(stepIndex, nextNoteTime);
+            nextNoteTime += stepDur;
+            stepIndex = (stepIndex + 1) % theme.melody.length;
+          }
+        }
+
+        function startBgmLoop() {
+          if (!bgmEnabled || isHiddenPaused) return;
+          const c = ensureContext();
+          if (!c || c.state !== 'running') return;
+
+          const now = c.currentTime;
+          if (bgmFilter) {
+            bgmFilter.frequency.setTargetAtTime((THEMES[themeKey] || THEMES.fairytale).filterHz, now, 0.2);
+          }
+          if (bgmMasterGain) {
+            bgmMasterGain.gain.cancelScheduledValues(now);
+            bgmMasterGain.gain.setValueAtTime(Math.max(0.0001, bgmMasterGain.gain.value), now);
+            bgmMasterGain.gain.linearRampToValueAtTime(BGM_BASE_GAIN, now + 0.55);
+          }
+          if (!isSchedulerRunning) {
+            isSchedulerRunning = true;
+            nextNoteTime = now + 0.08;
+            schedulerTick();
+            schedulerTimer = window.setInterval(schedulerTick, 120);
+          }
+          syncBgmSoundingUi();
+        }
+
+        function stopBgmLoop(immediate = false) {
+          if (schedulerTimer) {
+            clearInterval(schedulerTimer);
+            schedulerTimer = 0;
+          }
+          isSchedulerRunning = false;
+          if (ctx && bgmMasterGain) {
+            const now = ctx.currentTime;
+            bgmMasterGain.gain.cancelScheduledValues(now);
+            if (immediate) {
+              bgmMasterGain.gain.setValueAtTime(0.0001, now);
+            } else {
+              bgmMasterGain.gain.setValueAtTime(Math.max(0.0001, bgmMasterGain.gain.value), now);
+              bgmMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.28);
+            }
+          }
+          syncBgmSoundingUi();
+        }
+
+        function setThemeForBook(bookObj) {
+          themeKey = detectTheme(bookObj);
+          stepIndex = 0;
+          if (ctx && bgmFilter) {
+            bgmFilter.frequency.setTargetAtTime((THEMES[themeKey] || THEMES.fairytale).filterHz, ctx.currentTime, 0.2);
+          }
+          const pill = $('bgm-theme-pill');
+          if (pill) pill.textContent = (THEMES[themeKey] || THEMES.fairytale).label;
+        }
+
+        function setBgmEnabled(enabled, fromUserGesture = true) {
+          bgmEnabled = Boolean(enabled);
+          if (bgmEnabled) {
+            if (fromUserGesture) {
+              unlock();
+              if (ctx && ctx.state === 'running' && !isHiddenPaused) {
+                startBgmLoop();
+              }
+            }
+          } else {
+            stopBgmLoop(false);
+          }
+          syncBgmSoundingUi();
+        }
+
+        function setSeEnabled(enabled) {
+          seEnabled = Boolean(enabled);
+        }
+
+        function setDucking(active) {
+          isDucking = Boolean(active);
+          if (!ctx || !bgmDuckGain) return;
+          try {
+            const now = ctx.currentTime;
+            bgmDuckGain.gain.cancelScheduledValues(now);
+            bgmDuckGain.gain.setValueAtTime(Math.max(0.001, bgmDuckGain.gain.value), now);
+            const target = isDucking ? BGM_DUCK_RATIO : 1.0;
+            const ramp = isDucking ? 0.28 : 0.65;
+            bgmDuckGain.gain.linearRampToValueAtTime(target, now + ramp);
+          } catch {
+            // 無視
+          }
+        }
+
+        // 効果音1：紙をふわっとめくるやさしい音
+        function playPageTurn() {
+          if (!seEnabled) return;
+          const c = ensureContext();
+          if (!c) return;
+          if (c.state === 'suspended') {
+            c.resume().catch(() => {});
+          }
+          if (c.state !== 'running') return;
+          try {
+            const now = c.currentTime;
+            if (noiseBuffer) {
+              const src = c.createBufferSource();
+              src.buffer = noiseBuffer;
+
+              const bp = c.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.Q.setValueAtTime(1.15, now);
+              bp.frequency.setValueAtTime(850, now);
+              bp.frequency.exponentialRampToValueAtTime(2100, now + 0.08);
+              bp.frequency.exponentialRampToValueAtTime(980, now + 0.19);
+
+              const gain = c.createGain();
+              gain.gain.setValueAtTime(0.0001, now);
+              gain.gain.linearRampToValueAtTime(0.24, now + 0.045);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+
+              src.connect(bp);
+              bp.connect(gain);
+              gain.connect(seMasterGain);
+              src.start(now);
+              src.stop(now + 0.22);
+            }
+
+            // ほんのかすかな柔らかい木のトーンを添える
+            const tone = c.createOscillator();
+            const tGain = c.createGain();
+            tone.type = 'sine';
+            tone.frequency.setValueAtTime(420, now);
+            tone.frequency.exponentialRampToValueAtTime(590, now + 0.11);
+            tGain.gain.setValueAtTime(0.0001, now);
+            tGain.gain.linearRampToValueAtTime(0.032, now + 0.02);
+            tGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+            tone.connect(tGain);
+            tGain.connect(seMasterGain);
+            tone.start(now);
+            tone.stop(now + 0.15);
+          } catch {
+            // 無視
+          }
+        }
+
+        // 効果音2：お話の最後まで到達したときのキラキラ達成チャイム
+        function playFinishChime() {
+          if (!seEnabled) return;
+          const c = ensureContext();
+          if (!c) return;
+          if (c.state === 'suspended') {
+            c.resume().catch(() => {});
+          }
+          if (c.state !== 'running') return;
+          try {
+            const now = c.currentTime + 0.03;
+            const theme = THEMES[themeKey] || THEMES.fairytale;
+            const notes = theme.chimeNotes || [65, 69, 72, 76, 77, 81];
+
+            notes.forEach((m, idx) => {
+              const t = now + idx * 0.085;
+              const freq = midiToFreq(m);
+              const osc = c.createOscillator();
+              const spark = c.createOscillator();
+              const env = c.createGain();
+              const sEnv = c.createGain();
+
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              spark.type = 'triangle';
+              spark.frequency.setValueAtTime(freq * 2, t);
+
+              const dur = idx === notes.length - 1 ? 1.85 : 1.05;
+              const vol = idx === notes.length - 1 ? 0.24 : 0.16;
+
+              env.gain.setValueAtTime(0.0001, t);
+              env.gain.linearRampToValueAtTime(vol, t + 0.015);
+              env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+              sEnv.gain.setValueAtTime(0.0001, t);
+              sEnv.gain.linearRampToValueAtTime(vol * 0.18, t + 0.01);
+              sEnv.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.45);
+
+              osc.connect(env);
+              spark.connect(sEnv);
+              env.connect(seMasterGain);
+              sEnv.connect(seMasterGain);
+
+              osc.start(t);
+              spark.start(t);
+              osc.stop(t + dur + 0.06);
+              spark.stop(t + dur * 0.5 + 0.06);
+            });
+          } catch {
+            // 無視
+          }
+        }
+
+        function syncBgmSoundingUi() {
+          const btn = $('btn-bgm-quick');
+          if (!btn) return;
+          const sounding = bgmEnabled && isSchedulerRunning && ctx && ctx.state === 'running';
+          btn.classList.toggle('is-sounding', Boolean(sounding));
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            isHiddenPaused = true;
+            stopBgmLoop(true);
+          } else {
+            isHiddenPaused = false;
+            if (bgmEnabled && ctx && ctx.state === 'running') {
+              startBgmLoop();
+            }
+          }
+        });
+
+        window.addEventListener('pagehide', () => stopBgmLoop(true));
+
+        return {
+          unlock,
+          setThemeForBook,
+          setBgmEnabled,
+          setSeEnabled,
+          setDucking,
+          playPageTurn,
+          playFinishChime,
+          getThemeLabel: () => (THEMES[themeKey] || THEMES.fairytale).label,
+          isBgmEnabled: () => bgmEnabled,
+          isSeEnabled: () => seEnabled
+        };
+      }
+
+      const soundEngine = createSoundEngine();
 
       function isMobileLayout() {
         return window.innerWidth < 760;
@@ -1684,6 +2294,7 @@
       }
 
       function updatePlayButtonState() {
+        soundEngine.setDucking(isPlaying);
         const btn = $('btn-play-page');
         if (!btn) return;
         const hasVoice = currentVoiceOptions.length > 0;
@@ -1754,6 +2365,7 @@
       }
 
       function playCurrentAudio() {
+        soundEngine.unlock();
         if (!storyPages[pageIndex]) return;
         if (isPlaying) {
           stopAudio();
@@ -2078,7 +2690,7 @@
         updateNavUi();
       }
 
-      function showEndView() {
+      function showEndView(playChime = true) {
         stopAudio();
         stopCanvasFx();
         stage = 'end';
@@ -2088,9 +2700,16 @@
         $('end-message').textContent = `『${book.titleJa || book.title}』を さいごまで よく よめました！`;
         saveBookProgress(book.id, storyPages.length - 1, storyPages.length, true);
         updateNavUi();
+        if (playChime) {
+          soundEngine.playFinishChime();
+        }
       }
 
-      function openFromCover(targetIndex = 0) {
+      function openFromCover(targetIndex = 0, playSe = true) {
+        if (playSe) {
+          soundEngine.unlock();
+          soundEngine.playPageTurn();
+        }
         const closed = $('closed-book');
         closed.classList.add('is-opening');
         setTimeout(() => {
@@ -2205,17 +2824,20 @@
 
       function animateFlip(direction, startProgress = 0) {
         if (isFlipping) return;
+        soundEngine.unlock();
         const targetIdx = pageIndex + direction;
         if (targetIdx < 0) {
+          soundEngine.playPageTurn();
           showCoverView(true);
           return;
         }
         if (targetIdx >= storyPages.length) {
-          showEndView();
+          showEndView(true);
           return;
         }
 
         stopAudio();
+        soundEngine.playPageTurn();
         isFlipping = true;
         const fromIdx = pageIndex;
 
@@ -2315,14 +2937,18 @@
 
           if (st.edgeOnly) {
             const dx = e.clientX - st.startX;
-            if (st.direction === 1 && dx < -48) showEndView();
-            else if (st.direction === -1 && dx > 48) showCoverView(true);
+            if (st.direction === 1 && dx < -48) showEndView(true);
+            else if (st.direction === -1 && dx > 48) {
+              soundEngine.playPageTurn();
+              showCoverView(true);
+            }
             return;
           }
 
           const elapsed = performance.now() - st.startTime;
           const quickFlick = elapsed < 260 && st.progress > 0.08;
           if (st.progress >= 0.24 || quickFlick) {
+            soundEngine.playPageTurn();
             isFlipping = true;
             flipLeaf.classList.add('is-animating');
             applyFlipProgress(1, st.direction);
@@ -2371,6 +2997,23 @@
         document.querySelectorAll('#grp-auto .chip').forEach((b) => {
           b.classList.toggle('on', (b.dataset.auto === '1') === Boolean(settings.autoPlay));
         });
+        const bgmOn = settings.bgm !== undefined ? Boolean(settings.bgm) : true;
+        const seOn = settings.se !== undefined ? Boolean(settings.se) : true;
+        document.querySelectorAll('#grp-bgm .chip').forEach((b) => {
+          b.classList.toggle('on', (b.dataset.bgm === '1') === bgmOn);
+        });
+        document.querySelectorAll('#grp-se .chip').forEach((b) => {
+          b.classList.toggle('on', (b.dataset.se === '1') === seOn);
+        });
+        const quickBtn = $('btn-bgm-quick');
+        if (quickBtn) {
+          quickBtn.classList.toggle('is-on', bgmOn);
+          quickBtn.setAttribute('aria-pressed', bgmOn ? 'true' : 'false');
+          const iconEl = quickBtn.querySelector('.bgm-icon');
+          if (iconEl) iconEl.textContent = bgmOn ? '🎵' : '🔇';
+          const lblEl = $('bgm-quick-label');
+          if (lblEl) lblEl.textContent = bgmOn ? 'BGM ON' : 'BGM OFF';
+        }
       }
 
       function bindControls() {
@@ -2397,6 +3040,8 @@
 
         $('btn-close-to-shelf').addEventListener('click', closeBookToShelf);
         $('btn-reread').addEventListener('click', () => {
+          soundEngine.unlock();
+          soundEngine.playPageTurn();
           pageIndex = 0;
           saveBookProgress(book.id, 0, storyPages.length, false);
           renderCurrentSpread(false);
@@ -2434,6 +3079,49 @@
             applySettingsChips();
           });
         });
+
+        const toggleBgmSetting = (nextOn) => {
+          settings = saveSettings({ bgm: Boolean(nextOn) });
+          soundEngine.setBgmEnabled(settings.bgm);
+          applySettingsChips();
+        };
+
+        const quickBgmBtn = $('btn-bgm-quick');
+        if (quickBgmBtn) {
+          quickBgmBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const cur = settings.bgm !== undefined ? Boolean(settings.bgm) : true;
+            toggleBgmSetting(!cur);
+          });
+        }
+
+        document.querySelectorAll('#grp-bgm .chip').forEach((b) => {
+          b.addEventListener('click', () => {
+            toggleBgmSetting(b.dataset.bgm === '1');
+          });
+        });
+
+        document.querySelectorAll('#grp-se .chip').forEach((b) => {
+          b.addEventListener('click', () => {
+            const nextSe = b.dataset.se === '1';
+            settings = saveSettings({ se: nextSe });
+            soundEngine.setSeEnabled(nextSe);
+            applySettingsChips();
+            if (nextSe) {
+              soundEngine.unlock();
+              soundEngine.playPageTurn();
+            }
+          });
+        });
+
+        // 初回ユーザー操作でスマホ自動再生制限を解除し、BGM ON なら静かに開始
+        const handleFirstGesture = (ev) => {
+          // BGMボタン自身の押下は専用トグルに任せる
+          if (ev.target && ev.target.closest && ev.target.closest('#btn-bgm-quick, #grp-bgm')) return;
+          soundEngine.unlock();
+        };
+        document.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+        document.addEventListener('keydown', handleFirstGesture, { passive: true });
 
         if ('speechSynthesis' in window) {
           window.speechSynthesis.onvoiceschanged = () => {
@@ -2522,6 +3210,9 @@
 
           populateLanguageSelects();
           populateVoiceSelect();
+          soundEngine.setThemeForBook(book);
+          soundEngine.setBgmEnabled(settings.bgm !== undefined ? Boolean(settings.bgm) : true, false);
+          soundEngine.setSeEnabled(settings.se !== undefined ? Boolean(settings.se) : true);
           applySettingsChips();
           await ensureLanguagesLoaded();
 
@@ -2537,10 +3228,10 @@
           }
 
           if (params.get('view') === 'end') {
-            showEndView();
+            showEndView(false);
           } else if (openParam === '1') {
             showCoverView(false);
-            setTimeout(() => openFromCover(startIdx), 420);
+            setTimeout(() => openFromCover(startIdx, false), 420);
           } else if (Number.isFinite(pParam) && pParam >= 1 && !params.has('cover')) {
             pageIndex = startIdx;
             renderCurrentSpread(false);
