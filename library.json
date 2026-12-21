@@ -300,11 +300,74 @@
       "id": "urashima",
       "title": "Urashima Taro",
       "titleJa": "うらしまたろう",
-      "comingSoon": true,
+      "folder": "urashima",
+      "cover": "urashima/ink/p01.jpg",
+      "imgDir": "ink",
+      "pages": 12,
       "age": "3〜8さい",
+      "badge": "うごく絵本",
       "spineColor": "#285866",
       "spineAccent": "#dec484",
-      "description": "カメを助けたうらしまたろうが、海の底の竜宮城へ（もうすぐ登場）"
+      "ribbonColor": "#2e6878",
+      "description": "カメを助けたうらしまたろうが、海の底の竜宮城へ旅する日本の昔話。14か国の言葉と声で読める・動くページつき。",
+      "voicesByLang": {
+        "en": [
+          { "id": "v01", "label": "あたたかい女性（えほん音声）", "dir": "v01", "gender": "female" },
+          { "id": "v03", "label": "やさしい女性（えほん音声）", "dir": "v03", "gender": "female" },
+          { "id": "v02", "label": "おだやかな男性（えほん音声）", "dir": "v02", "gender": "male" }
+        ],
+        "ja": [
+          { "id": "ja_f_nanami", "label": "やさしい女性・Nanami（えほん音声）", "dir": "voices/ja/ja_f_nanami", "gender": "female" },
+          { "id": "ja_m_keita", "label": "おだやかな男性・Keita（えほん音声）", "dir": "voices/ja/ja_m_keita", "gender": "male" }
+        ],
+        "zh": [
+          { "id": "zh_f_xiaoxiao", "label": "やさしい女性・Xiaoxiao（えほん音声）", "dir": "voices/zh/zh_f_xiaoxiao", "gender": "female" },
+          { "id": "zh_m_yunxi", "label": "おだやかな男性・Yunxi（えほん音声）", "dir": "voices/zh/zh_m_yunxi", "gender": "male" }
+        ],
+        "ko": [
+          { "id": "ko_f_sunhi", "label": "やさしい女性・SunHi（えほん音声）", "dir": "voices/ko/ko_f_sunhi", "gender": "female" },
+          { "id": "ko_m_injoon", "label": "おだやかな男性・InJoon（えほん音声）", "dir": "voices/ko/ko_m_injoon", "gender": "male" }
+        ],
+        "es": [
+          { "id": "es_f_elvira", "label": "やさしい女性・Elvira（えほん音声）", "dir": "voices/es/es_f_elvira", "gender": "female" },
+          { "id": "es_m_alvaro", "label": "おだやかな男性・Alvaro（えほん音声）", "dir": "voices/es/es_m_alvaro", "gender": "male" }
+        ],
+        "fr": [
+          { "id": "fr_f_yvette", "label": "やさしい女性・Yvette（えほん音声）", "dir": "voices/fr/fr_f_yvette", "gender": "female" },
+          { "id": "fr_m_yves", "label": "おだやかな男性・Yves（えほん音声）", "dir": "voices/fr/fr_m_yves", "gender": "male" }
+        ],
+        "pt": [
+          { "id": "pt_f_francisca", "label": "やさしい女性・Francisca（えほん音声）", "dir": "voices/pt/pt_f_francisca", "gender": "female" },
+          { "id": "pt_m_antonio", "label": "おだやかな男性・Antonio（えほん音声）", "dir": "voices/pt/pt_m_antonio", "gender": "male" }
+        ],
+        "vi": [
+          { "id": "vi_f_hoaimy", "label": "やさしい女性・HoaiMy（えほん音声）", "dir": "voices/vi/vi_f_hoaimy", "gender": "female" },
+          { "id": "vi_m_namminh", "label": "おだやかな男性・NamMinh（えほん音声）", "dir": "voices/vi/vi_m_namminh", "gender": "male" }
+        ],
+        "fil": [
+          { "id": "fil_f_blessica", "label": "やさしい女性・Blessica（えほん音声）", "dir": "voices/fil/fil_f_blessica", "gender": "female" },
+          { "id": "fil_m_angelo", "label": "おだやかな男性・Angelo（えほん音声）", "dir": "voices/fil/fil_m_angelo", "gender": "male" }
+        ],
+        "id": [
+          { "id": "id_f_gadis", "label": "やさしい女性・Gadis（えほん音声）", "dir": "voices/id/id_f_gadis", "gender": "female" },
+          { "id": "id_m_ardi", "label": "おだやかな男性・Ardi（えほん音声）", "dir": "voices/id/id_m_ardi", "gender": "male" }
+        ],
+        "th": [
+          { "id": "th_m_niwat", "label": "おだやかな男性・Niwat（えほん音声）", "dir": "voices/th/th_m_niwat", "gender": "male" }
+        ],
+        "hi": [
+          { "id": "hi_f_swara", "label": "やさしい女性・Swara（えほん音声）", "dir": "voices/hi/hi_f_swara", "gender": "female" },
+          { "id": "hi_m_madhur", "label": "おだやかな男性・Madhur（えほん音声）", "dir": "voices/hi/hi_m_madhur", "gender": "male" }
+        ],
+        "de": [
+          { "id": "de_f_tanja", "label": "やさしい女性・Tanja（えほん音声）", "dir": "voices/de/de_f_tanja", "gender": "female" },
+          { "id": "de_m_christoph", "label": "おだやかな男性・Christoph（えほん音声）", "dir": "voices/de/de_m_christoph", "gender": "male" }
+        ],
+        "it": [
+          { "id": "it_f_elsa", "label": "やさしい女性・Elsa（えほん音声）", "dir": "voices/it/it_f_elsa", "gender": "female" },
+          { "id": "it_m_diego", "label": "おだやかな男性・Diego（えほん音声）", "dir": "voices/it/it_m_diego", "gender": "male" }
+        ]
+      }
     },
     {
       "id": "kaguya",
