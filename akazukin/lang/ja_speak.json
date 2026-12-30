@@ -1,0 +1,282 @@
+[
+  {
+    "page": 1,
+    "display": "むかし、みどりの森の近くの村に、おばあさんからもらった赤いずきんが大好きな、やさしい女の子がくらしていました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "むかし、みどりの森の近くの村に、おばあさんからもらった赤いずきんが大好きな、やさしい女の子がくらしていました。",
+        "rate": "-7%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "display": "みんなから「赤ずきんちゃん」と呼ばれていました。ある晴れた朝、お母さんが「病気のおばあさんにパンとスープを届けてね」と頼みました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "みんなから赤ずきんちゃんと呼ばれていました。ある晴れた朝、お母さんが、",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 150
+      },
+      {
+        "role": "mother",
+        "text": "病気のおばあさんにパンとスープを届けてね。",
+        "rate": "-6%",
+        "pitch": "+4Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration",
+        "text": "と頼みました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "display": "「道くさしないで、まっすぐ行くんだよ」とお母さんと約束して、赤ずきんはかごを持ち、明るい森の小道を歩き出しました。",
+    "segments": [
+      {
+        "role": "mother",
+        "text": "道くさしないで、まっすぐ行くんだよ。",
+        "rate": "-6%",
+        "pitch": "+3Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration",
+        "text": "とお母さんと約束して、赤ずきんわかごを持ち、明るい森の小道を歩き出しました。",
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "display": "森の途中で大きな灰色のオオカミがあらわれ、「おはよう、赤ずきんちゃん。どこへ行くんだい？」とやさしそうに話しかけました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "森の途中で大きな灰色のオオカミがあらわれ、",
+        "rate": "-6%",
+        "pitch": "-1Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "wolf",
+        "text": "おはよう、赤ずきんちゃん。どこへ行くんだい？",
+        "rate": "-5%",
+        "pitch": "-6Hz",
+        "volume": "+2%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration",
+        "text": "とやさしそうに話しかけました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "display": "「森の奥のおばあさんのおうちよ」と答えると、オオカミは「きれいなお花を摘んでいったら喜ぶよ」とすすめました。",
+    "segments": [
+      {
+        "role": "red",
+        "text": "森の奥のおばあさんのおうちよ。",
+        "rate": "-4%",
+        "pitch": "+6Hz",
+        "volume": "+2%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "narration",
+        "text": "と答えると、オオカミわ、",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 140
+      },
+      {
+        "role": "wolf",
+        "text": "きれいなお花を摘んでいったら喜ぶよ。",
+        "rate": "-5%",
+        "pitch": "-5Hz",
+        "volume": "+2%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "narration",
+        "text": "とすすめました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "display": "赤ずきんが道ばたのきれいなお花を夢中で摘んでいるあいだに、ずるがしこいオオカミは近道をしておばあさんの家へ先回りしました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "赤ずきんが道ばたのきれいなお花を夢中で摘んでいるあいだに、ずるがしこいオオカミわ近道をしておばあさんの家へ先回りしました。",
+        "rate": "-5%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "display": "オオカミは家に入るとおばあさんをぱくっと飲み込み、おばあさんの帽子とめがねをつけてベッドにもぐり込みました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "オオカミわ家に入るとおばあさんをぱくっと飲み込み、おばあさんの帽子とめがねをつけてベッドにもぐり込みました。",
+        "rate": "-5%",
+        "pitch": "-2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "display": "やがて着いた赤ずきんはベッドをのぞいて首をかしげました。「おばあさん、どうしてそんなにお耳やお目が大きいの？」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "やがて着いた赤ずきんわベッドをのぞいて首をかしげました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "red",
+        "text": "おばあさん、どうしてそんなにお耳やお目が大きいの？",
+        "rate": "-5%",
+        "pitch": "+6Hz",
+        "volume": "+2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "display": "「おまえをよく見るためさ」「どうしてそんなにお口が大きいの？」「食べるためさ！」オオカミは赤ずきんもぱくっと飲み込みました。",
+    "segments": [
+      {
+        "role": "wolf",
+        "text": "おまえをよく見るためさ。",
+        "rate": "-6%",
+        "pitch": "-6Hz",
+        "volume": "+2%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "red",
+        "text": "どうしてそんなにお口が大きいの？",
+        "rate": "-4%",
+        "pitch": "+7Hz",
+        "volume": "+2%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "wolf",
+        "text": "食べるためさ！",
+        "rate": "+0%",
+        "pitch": "-7Hz",
+        "volume": "+6%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration",
+        "text": "オオカミわ赤ずきんもぱくっと飲み込みました。",
+        "rate": "-5%",
+        "pitch": "-1Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "display": "おなかいっぱいで眠ったオオカミの大きないびきを聞き、通りかかった親切なきこりのおじさんが家の中をのぞきました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "おなかいっぱいで眠ったオオカミの大きないびきを聞き、通りかかった親切なきこりのおじさんが家の中をのぞきました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "display": "きこりさんはそっとおばあさんと赤ずきんをぶじに助け出しました！目を覚ましたオオカミは驚いて、森の奥へ逃げていきました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "きこりさんわそっとおばあさんと赤ずきんをぶじに助け出しました！目を覚ましたオオカミわ驚いて、森の奥へ逃げていきました。",
+        "rate": "-5%",
+        "pitch": "+2Hz",
+        "volume": "+2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "display": "ほっと笑顔になった三人は、あたたかいパンとスープを分け合いました。「これからは約束を守るよ」と赤ずきんは微笑みました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ほっと笑顔になった三人わ、あたたかいパンとスープを分け合いました。",
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "red",
+        "text": "これからわ約束を守るよ。",
+        "rate": "-6%",
+        "pitch": "+6Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "narration",
+        "text": "と赤ずきんわ微笑みました。",
+        "rate": "-7%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]
