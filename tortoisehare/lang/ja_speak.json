@@ -1,0 +1,234 @@
+[
+  {
+    "page": 1,
+    "display": "むかし、あたたかい緑の野原に、足が速いウサギと、のんびりやでまじめなカメがくらしていました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "むかし、あたたかい緑の野原に、足が速いウサギと、のんびりやでまじめなカメがくらしていました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 2,
+    "display": "ウサギはいつもじまんしていました。「ぼくは森でいちばん速いんだ！カメくんはゆっくりすぎるよ！」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ウサギわいつもじまんしていました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "hare",
+        "text": "ぼくわ森でいちばん速いんだ！カメくんわゆっくりすぎるよ！",
+        "rate": "+2%",
+        "pitch": "+5Hz",
+        "volume": "+3%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "display": "カメはおだやかに笑って答えました。「それなら、あの丘の大きな木までかけっこをしようよ！」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "カメわおだやかに笑って答えました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "tortoise",
+        "text": "それなら、あの丘の大きな木までかけっこをしようよ！",
+        "rate": "-8%",
+        "pitch": "-3Hz",
+        "volume": "+1%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "display": "森の動物たちがみんな集まり、キツネさんが元気に合図をしました。「よーい、どん！」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "森の動物たちがみんな集まり、キツネさんが元気に合図をしました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "fox",
+        "text": "よーい、どん！",
+        "rate": "+0%",
+        "pitch": "+4Hz",
+        "volume": "+5%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 5,
+    "display": "ウサギは風のようにぴょんぴょん飛び出し、あっという間にずっと先まで走っていきました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ウサギわ風のようにぴょんぴょん飛び出し、あっという間にずっと先まで走っていきました。",
+        "rate": "-4%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "display": "カメはあわてません。「いち、に、いち、に」と自分をはげましながら、一歩ずつしっかり進みました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "カメわあわてません。",
+        "rate": "-7%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "tortoise",
+        "text": "いち、に、いち、に。",
+        "rate": "-9%",
+        "pitch": "-3Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "narration",
+        "text": "と自分をはげましながら、一歩ずつしっかり進みました。",
+        "rate": "-7%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 7,
+    "display": "ずっと前を走っていたウサギは振り返って笑いました。「まだまだ来ないな。少しひるねをしても大丈夫だ」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ずっと前を走っていたウサギわ振り返って笑いました。",
+        "rate": "-6%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "hare",
+        "text": "まだまだ来ないな。少しひるねをしても大丈夫だ。",
+        "rate": "-3%",
+        "pitch": "+3Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 8,
+    "display": "涼しい木かげで心地よい風に吹かれ、ウサギはそのままぐっすり眠ってしまいました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "涼しい木かげで心地よい風に吹かれ、ウサギわそのままぐっすり眠ってしまいました。",
+        "rate": "-8%",
+        "pitch": "-1Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 9,
+    "display": "その間も、カメは休まずコツコツ歩き続け、眠っているウサギのそばを静かに通り過ぎました。",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "その間も、カメわ休まずコツコツ歩き続け、眠っているウサギのそばを静かに通り過ぎました。",
+        "rate": "-7%",
+        "pitch": "+0Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 10,
+    "display": "ふと目を覚ましたウサギはびっくり！「たいへんだ！カメくんがもうすぐゴールに着いてしまう！」",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ふと目を覚ましたウサギわびっくり！",
+        "rate": "-4%",
+        "pitch": "+2Hz",
+        "volume": "+2%",
+        "pause_after_ms": 160
+      },
+      {
+        "role": "hare",
+        "text": "たいへんだ！カメくんがもうすぐゴールに着いてしまう！",
+        "rate": "+4%",
+        "pitch": "+6Hz",
+        "volume": "+4%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 11,
+    "display": "ウサギは力いっぱい追いかけましたが、カメが一歩先に丘の木のゴールへたどり着きました！",
+    "segments": [
+      {
+        "role": "narration",
+        "text": "ウサギわ力いっぱい追いかけましたが、カメが一歩先に丘の木のゴールへたどり着きました！",
+        "rate": "-5%",
+        "pitch": "+2Hz",
+        "volume": "+2%",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "page": 12,
+    "display": "「すごいよ、カメくん！」ウサギは笑顔で拍手しました。コツコツ続ける大切さを知った二人は、いっそう仲よしになりました。",
+    "segments": [
+      {
+        "role": "hare",
+        "text": "すごいよ、カメくん！",
+        "rate": "-2%",
+        "pitch": "+5Hz",
+        "volume": "+3%",
+        "pause_after_ms": 180
+      },
+      {
+        "role": "narration",
+        "text": "ウサギわ笑顔で拍手しました。コツコツ続ける大切さを知った二人わ、いっそう仲よしになりました。",
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]
